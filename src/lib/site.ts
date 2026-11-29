@@ -45,9 +45,9 @@ export const STATS = {
   matches: 556457,
   countries: 215,
   signups24h: 7391,
-  /** New members per day, last 30 full days */
+  /** New members per day (full days only) */
   growth: [
-    { date: "2026-10-30", users: 2191 }, { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
+    { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
     { date: "2026-11-02", users: 2193 }, { date: "2026-11-03", users: 1788 }, { date: "2026-11-04", users: 4601 },
     { date: "2026-11-05", users: 3724 }, { date: "2026-11-06", users: 5065 }, { date: "2026-11-07", users: 5973 },
     { date: "2026-11-08", users: 5579 }, { date: "2026-11-09", users: 6083 }, { date: "2026-11-10", users: 3788 },
@@ -130,7 +130,7 @@ const en: SiteCopy = {
   },
   growth: {
     title: "New members per day",
-    lead: "30 days to 28 Nov 2026, from the production database. No ads: people find Caakus on Google.",
+    lead: "31 Oct – 28 Nov 2026, from the production database. No ads: people find Caakus on Google.",
     caption: "Daily sign-ups",
   },
   proof: {
@@ -257,7 +257,7 @@ const de: SiteCopy = {
   },
   growth: {
     title: "Neue Mitglieder pro Tag",
-    lead: "30 Tage bis 28.11.2026, aus der Produktionsdatenbank. Keine Werbung: Menschen finden Caakus über Google.",
+    lead: "31.10. – 28.11.2026, aus der Produktionsdatenbank. Keine Werbung: Menschen finden Caakus über Google.",
     caption: "Registrierungen pro Tag",
   },
   proof: {
@@ -380,7 +380,7 @@ const fr: SiteCopy = {
   },
   growth: {
     title: "Nouveaux membres par jour",
-    lead: "30 jours jusqu'au 28/11/2026, depuis la base de production. Aucune publicité : les gens trouvent Caakus sur Google.",
+    lead: "Du 31/10 au 28/11/2026, depuis la base de production. Aucune publicité : les gens trouvent Caakus sur Google.",
     caption: "Inscriptions par jour",
   },
   proof: {
