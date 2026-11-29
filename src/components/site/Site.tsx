@@ -87,6 +87,7 @@ export function SiteHeader({
         </Link>
         <nav className="hidden items-center gap-6 text-[13.5px] font-medium text-[var(--s-muted)] md:flex">
           <a href={anchor("work")} className="hover:text-white">{t.nav.work}</a>
+          <a href={anchor("media")} className="hover:text-white">{t.nav.media}</a>
           <a href={anchor("proof")} className="hover:text-white">{t.nav.proof}</a>
           <a href={anchor("story")} className="hover:text-white">{t.nav.story}</a>
           {page === "home" ? (

@@ -71,7 +71,7 @@ export type Project = {
 };
 
 export type SiteCopy = {
-  nav: { work: string; proof: string; story: string; contact: string; portfolio: string; home: string };
+  nav: { work: string; media: string; proof: string; story: string; contact: string; portfolio: string; home: string };
   hero: {
     eyebrow: string;
     title: string;
@@ -90,6 +90,7 @@ export type SiteCopy = {
     signups24h: string;
   };
   growth: { title: string; lead: string; caption: string };
+  media: { title: string; lead: string };
   proof: { title: string; lead: string; captions: string[] };
   caakus: { title: string; lead: string; built: string; points: string[] };
   ai: { title: string; items: { name: string; text: string }[] };
@@ -109,7 +110,7 @@ const STACK_HC = ["React 19", "TypeScript", "Tailwind 4", "Supabase", "PostgreSQ
 const STACK_DADADU = ["Flutter", "Dart", "Firebase", "Supabase", "OpenAI API", "Vector DB", "Cloudflare CDN"];
 
 const en: SiteCopy = {
-  nav: { work: "Work", proof: "Proof", story: "Story", contact: "Contact", portfolio: "Portfolio", home: "Home" },
+  nav: { work: "Work", media: "Media", proof: "Proof", story: "Story", contact: "Contact", portfolio: "Portfolio", home: "Home" },
   hero: {
     eyebrow: "Software developer · Founder of Caakus · Worms, Germany",
     title: "I build software that people actually use.",
@@ -133,6 +134,7 @@ const en: SiteCopy = {
     lead: "31 Oct – 28 Nov 2026, from the production database. No ads: people find Caakus on Google.",
     caption: "Daily sign-ups",
   },
+  media: { title: "Media", lead: "Photos of me." },
   proof: {
     title: "Proof, not promises",
     lead: "Unedited screenshots from the tools I run Caakus with. Names and emails are blurred.",
@@ -236,7 +238,7 @@ const en: SiteCopy = {
 };
 
 const de: SiteCopy = {
-  nav: { work: "Projekte", proof: "Belege", story: "Werdegang", contact: "Kontakt", portfolio: "Portfolio", home: "Start" },
+  nav: { work: "Projekte", media: "Medien", proof: "Belege", story: "Werdegang", contact: "Kontakt", portfolio: "Portfolio", home: "Start" },
   hero: {
     eyebrow: "Softwareentwickler · Gründer von Caakus · Worms",
     title: "Ich baue Software, die Menschen wirklich nutzen.",
@@ -260,6 +262,7 @@ const de: SiteCopy = {
     lead: "31.10. – 28.11.2026, aus der Produktionsdatenbank. Keine Werbung: Menschen finden Caakus über Google.",
     caption: "Registrierungen pro Tag",
   },
+  media: { title: "Medien", lead: "Fotos von mir." },
   proof: {
     title: "Belege statt Versprechen",
     lead: "Unbearbeitete Screenshots aus den Tools, mit denen ich Caakus betreibe. Namen und E-Mails sind unkenntlich gemacht.",
@@ -359,7 +362,7 @@ const de: SiteCopy = {
 };
 
 const fr: SiteCopy = {
-  nav: { work: "Projets", proof: "Preuves", story: "Parcours", contact: "Contact", portfolio: "Portfolio", home: "Accueil" },
+  nav: { work: "Projets", media: "Médias", proof: "Preuves", story: "Parcours", contact: "Contact", portfolio: "Portfolio", home: "Accueil" },
   hero: {
     eyebrow: "Développeur · Fondateur de Caakus · Worms, Allemagne",
     title: "Je construis des logiciels que les gens utilisent vraiment.",
@@ -383,6 +386,7 @@ const fr: SiteCopy = {
     lead: "Du 31/10 au 28/11/2026, depuis la base de production. Aucune publicité : les gens trouvent Caakus sur Google.",
     caption: "Inscriptions par jour",
   },
+  media: { title: "Médias", lead: "Photos de moi." },
   proof: {
     title: "Des preuves, pas des promesses",
     lead: "Captures d'écran non retouchées des outils avec lesquels je fais tourner Caakus. Noms et emails floutés.",

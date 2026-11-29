@@ -256,6 +256,18 @@ function Home() {
         </div>
       </Section>
 
+      <Section id="media" title={t.media.title} lead={t.media.lead}>
+        <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
+          {PHOTOS.map((p) => (
+            <figure key={p.src} className="s-raise mb-4 break-inside-avoid rounded-[24px] p-2.5">
+              <a href={p.src} target="_blank" rel="noopener" className="s-sunk block overflow-hidden rounded-[18px] p-1">
+                <img src={p.src} alt={p.alt} loading="lazy" className="block h-auto w-full rounded-[14px]" />
+              </a>
+            </figure>
+          ))}
+        </div>
+      </Section>
+
       <Section id="proof" title={t.proof.title} lead={t.proof.lead}>
         <ProofGallery t={t} />
       </Section>
