@@ -35,6 +35,31 @@ export const LINKS = {
   happyclashSource: "https://github.com/lewisdongue/happyclash-platform",
 };
 
+/**
+ * Caakus numbers shown on the site. Fixed on purpose (no live database calls):
+ * update these values and `asOf` once a week.
+ */
+export const STATS = {
+  asOf: "2026-11-29",
+  accounts: 106018,
+  matches: 556457,
+  countries: 215,
+  signups24h: 7391,
+  /** New members per day, last 30 full days */
+  growth: [
+    { date: "2026-10-30", users: 2191 }, { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
+    { date: "2026-11-02", users: 2193 }, { date: "2026-11-03", users: 1788 }, { date: "2026-11-04", users: 4601 },
+    { date: "2026-11-05", users: 3724 }, { date: "2026-11-06", users: 5065 }, { date: "2026-11-07", users: 5973 },
+    { date: "2026-11-08", users: 5579 }, { date: "2026-11-09", users: 6083 }, { date: "2026-11-10", users: 3788 },
+    { date: "2026-11-11", users: 267 }, { date: "2026-11-12", users: 310 }, { date: "2026-11-13", users: 298 },
+    { date: "2026-11-14", users: 554 }, { date: "2026-11-15", users: 640 }, { date: "2026-11-16", users: 611 },
+    { date: "2026-11-17", users: 589 }, { date: "2026-11-18", users: 522 }, { date: "2026-11-19", users: 520 },
+    { date: "2026-11-20", users: 491 }, { date: "2026-11-21", users: 681 }, { date: "2026-11-22", users: 674 },
+    { date: "2026-11-23", users: 625 }, { date: "2026-11-24", users: 643 }, { date: "2026-11-25", users: 7858 },
+    { date: "2026-11-26", users: 15310 }, { date: "2026-11-27", users: 11589 }, { date: "2026-11-28", users: 10789 },
+  ],
+};
+
 export type Project = {
   name: string;
   role: string;
@@ -58,8 +83,7 @@ export type SiteCopy = {
   };
   live: {
     title: string;
-    updated: (mins: number) => string;
-    loading: string;
+    asOf: (date: string, lang: SiteLang) => string;
     members: string;
     matches: string;
     countries: string;
@@ -97,9 +121,8 @@ const en: SiteCopy = {
     caakus: "Open Caakus",
   },
   live: {
-    title: "Live from the Caakus database",
-    updated: (m) => (m <= 1 ? "updated just now" : `updated ${m} min ago`),
-    loading: "loading…",
+    title: "Caakus in numbers",
+    asOf: (d, l) => `as of ${new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d))}`,
     members: "members",
     matches: "video matches",
     countries: "countries and territories",
@@ -107,7 +130,7 @@ const en: SiteCopy = {
   },
   growth: {
     title: "New members per day",
-    lead: "Last 30 days, from the production database. No ads: people find Caakus on Google.",
+    lead: "30 days to 28 Nov 2026, from the production database. No ads: people find Caakus on Google.",
     caption: "Daily sign-ups",
   },
   proof: {
@@ -225,9 +248,8 @@ const de: SiteCopy = {
     caakus: "Caakus öffnen",
   },
   live: {
-    title: "Live aus der Caakus-Datenbank",
-    updated: (m) => (m <= 1 ? "gerade aktualisiert" : `vor ${m} Min. aktualisiert`),
-    loading: "lädt…",
+    title: "Caakus in Zahlen",
+    asOf: (d, l) => `Stand: ${new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d))}`,
     members: "Mitglieder",
     matches: "Video-Matches",
     countries: "Länder und Gebiete",
@@ -235,7 +257,7 @@ const de: SiteCopy = {
   },
   growth: {
     title: "Neue Mitglieder pro Tag",
-    lead: "Letzte 30 Tage, aus der Produktionsdatenbank. Keine Werbung: Menschen finden Caakus über Google.",
+    lead: "30 Tage bis 28.11.2026, aus der Produktionsdatenbank. Keine Werbung: Menschen finden Caakus über Google.",
     caption: "Registrierungen pro Tag",
   },
   proof: {
@@ -349,9 +371,8 @@ const fr: SiteCopy = {
     caakus: "Ouvrir Caakus",
   },
   live: {
-    title: "En direct de la base de données Caakus",
-    updated: (m) => (m <= 1 ? "mis à jour à l'instant" : `mis à jour il y a ${m} min`),
-    loading: "chargement…",
+    title: "Caakus en chiffres",
+    asOf: (d, l) => `au ${new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d))}`,
     members: "membres",
     matches: "rencontres vidéo",
     countries: "pays et territoires",
@@ -359,7 +380,7 @@ const fr: SiteCopy = {
   },
   growth: {
     title: "Nouveaux membres par jour",
-    lead: "30 derniers jours, depuis la base de production. Aucune publicité : les gens trouvent Caakus sur Google.",
+    lead: "30 jours jusqu'au 28/11/2026, depuis la base de production. Aucune publicité : les gens trouvent Caakus sur Google.",
     caption: "Inscriptions par jour",
   },
   proof: {

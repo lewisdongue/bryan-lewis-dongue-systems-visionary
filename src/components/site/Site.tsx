@@ -1,7 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { PROFILES } from "@/lib/content";
-import { LINKS, SITE_COPY, SITE_LANGS, detectSiteLang, type SiteCopy, type SiteLang } from "@/lib/site";
+import { LINKS, SITE_COPY, SITE_LANGS, STATS, detectSiteLang, type SiteCopy, type SiteLang } from "@/lib/site";
+import caakusLogo from "@/assets/caakus-logo.jpg";
+import happyclashLogo from "@/assets/happyclash-logo.webp";
+import dadaduLogo from "@/assets/dadadu-logo.jpg";
+
+const LOGOS: Record<string, string> = { Caakus: caakusLogo, HappyClash: happyclashLogo, Dadadu: dadaduLogo };
 import proofUsers from "@/assets/proof/caakus-supabase-users-nov29.webp";
 import proofGa from "@/assets/proof/caakus-analytics-2026.webp";
 import proofRealtime from "@/assets/proof/caakus-analytics-realtime.webp";
@@ -18,65 +23,11 @@ export function useSiteLang() {
   return [lang, setLang, SITE_COPY[lang]] as const;
 }
 
-/* ---------- live numbers from the Caakus database ---------- */
-// Public, aggregate-only function (no personal data); refreshed every 10 minutes.
-const STATS_URL = "https://fwrfueipvrahpkkjhczw.supabase.co/rest/v1/rpc/founder_public_stats";
-const STATS_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3cmZ1ZWlwdnJhaHBra2poY3p3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAwNjQyODcsImV4cCI6MjA3NTY0MDI4N30.rwiUZgW5hYAuzkUNqA77aiMgx4SpweDSPNscKvWqffs";
-
-export type CaakusStats = {
-  accounts: number;
-  matches: number;
-  countries: number;
-  signups24h: number;
-  matches24h: number;
-  crossCountryPct: number;
-  growth: { date: string; users: number }[];
-  updatedAt: string;
-};
-
-// Last known values (29 Nov 2026, 19:50 CET), shown until the live answer arrives.
-const FALLBACK: CaakusStats = {
-  accounts: 105970,
-  matches: 556155,
-  countries: 215,
-  signups24h: 7381,
-  matches24h: 51772,
-  crossCountryPct: 87,
-  growth: [],
-  updatedAt: "2026-11-29T18:50:00Z",
-};
+/* ---------- Caakus numbers (fixed; update STATS in src/lib/site.ts each week) ---------- */
+export type CaakusStats = typeof STATS;
 
 export function useCaakusStats() {
-  const [stats, setStats] = useState<CaakusStats>(FALLBACK);
-  const [live, setLive] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    const load = async () => {
-      try {
-        const res = await fetch(STATS_URL, {
-          method: "POST",
-          headers: { apikey: STATS_KEY, Authorization: `Bearer ${STATS_KEY}`, "Content-Type": "application/json" },
-          body: "{}",
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as Partial<CaakusStats> | null;
-        if (alive && data && typeof data.accounts === "number") {
-          setStats({ ...FALLBACK, ...data, growth: Array.isArray(data.growth) ? data.growth : [] });
-          setLive(true);
-        }
-      } catch {
-        /* keep last known values */
-      }
-    };
-    void load();
-    const id = window.setInterval(load, 120_000);
-    return () => {
-      alive = false;
-      window.clearInterval(id);
-    };
-  }, []);
-  return { stats, live };
+  return { stats: STATS, live: true };
 }
 
 export function fmt(n: number, lang: SiteLang) {
@@ -184,8 +135,7 @@ export function Buttons({ t }: { t: SiteCopy }) {
   );
 }
 
-export function LiveStats({ t, lang, stats, live }: { t: SiteCopy; lang: SiteLang; stats: CaakusStats; live: boolean }) {
-  const mins = Math.max(0, Math.round((Date.now() - new Date(stats.updatedAt).getTime()) / 60000));
+export function LiveStats({ t, lang, stats }: { t: SiteCopy; lang: SiteLang; stats: CaakusStats; live?: boolean }) {
   const items = [
     { v: stats.accounts, l: t.live.members },
     { v: stats.matches, l: t.live.matches },
@@ -196,10 +146,10 @@ export function LiveStats({ t, lang, stats, live }: { t: SiteCopy; lang: SiteLan
     <div className="s-raise rounded-[28px] p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2.5 text-[13px] font-semibold text-[var(--s-muted)]">
-          <span className="s-dot s-dot-live" aria-hidden />
+          <span className="s-dot [animation:none]" aria-hidden />
           {t.live.title}
         </p>
-        <p className="text-[12px] text-[var(--s-faint)]">{live ? t.live.updated(mins) : t.live.loading}</p>
+        <p className="text-[12px] text-[var(--s-faint)]">{t.live.asOf(stats.asOf, lang)}</p>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {items.map((it) => (
@@ -311,8 +261,17 @@ export function Projects({ t, detailed = false }: { t: SiteCopy; detailed?: bool
     <div className={`grid gap-5 ${detailed ? "" : "lg:grid-cols-3"}`}>
       {t.projects.map((p) => (
         <article key={p.name} className="s-raise flex flex-col rounded-[28px] p-6 sm:p-7">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[rgb(255_196_92)]">{p.role}</p>
-          <h3 className="mt-2 text-[26px] font-extrabold">{p.name}</h3>
+          <div className="flex items-center gap-4">
+            {LOGOS[p.name] && (
+              <span className="s-knob grid h-16 w-16 shrink-0 place-items-center p-1.5">
+                <img src={LOGOS[p.name]} alt={`${p.name} logo`} className="h-full w-full rounded-full object-cover" loading="lazy" />
+              </span>
+            )}
+            <div className="min-w-0">
+              <h3 className="text-[26px] font-extrabold leading-tight">{p.name}</h3>
+              <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-[rgb(255_196_92)]">{p.role}</p>
+            </div>
+          </div>
           <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--s-muted)]">{p.summary}</p>
           <ul className={`mt-4 grid gap-2 ${detailed ? "sm:grid-cols-3" : ""}`}>
             {p.points.map((x) => (
