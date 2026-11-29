@@ -257,7 +257,7 @@ function Home() {
       </Section>
 
       <Section id="proof" title={t.proof.title} lead={t.proof.lead}>
-        <ProofGallery t={t} count={3} />
+        <ProofGallery t={t} />
       </Section>
 
       <Section title={t.skills.title}>
