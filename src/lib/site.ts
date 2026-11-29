@@ -117,8 +117,8 @@ const en: SiteCopy = {
       "Supabase, 29 Nov 2026: 104,600 users, a new sign-up every few seconds",
       "Google Analytics, 2026: 179,000 active users, 684,000 page views",
       "Google Analytics real time: 1,504 active users in 30 minutes, at a busy hour",
-      "Supabase: 1.8 million API requests in 24 hours",
-      "Google Search Console: 121,000 clicks in 28 days",
+      "Supabase, 26–27 Nov 2026: 7,244,429 requests in 24 hours, 99.0% success rate",
+      "Google Search Console, 28 days to 27 Nov 2026: 217,000 clicks, 1.09 million impressions, 20% click-through rate",
     ],
   },
   caakus: {
@@ -245,8 +245,8 @@ const de: SiteCopy = {
       "Supabase, 29.11.2026: 104.600 Nutzer, alle paar Sekunden eine neue Registrierung",
       "Google Analytics, 2026: 179.000 aktive Nutzer, 684.000 Seitenaufrufe",
       "Google Analytics in Echtzeit: 1.504 aktive Nutzer in 30 Minuten, zur Stoßzeit",
-      "Supabase: 1,8 Millionen API-Anfragen in 24 Stunden",
-      "Google Search Console: 121.000 Klicks in 28 Tagen",
+      "Supabase, 26.–27.11.2026: 7.244.429 Anfragen in 24 Stunden, 99,0 % Erfolgsquote",
+      "Google Search Console, 28 Tage bis 27.11.2026: 217.000 Klicks, 1,09 Mio. Impressionen, 20 % Klickrate",
     ],
   },
   caakus: {
@@ -369,8 +369,8 @@ const fr: SiteCopy = {
       "Supabase, 29/11/2026 : 104 600 utilisateurs, une inscription toutes les quelques secondes",
       "Google Analytics, 2026 : 179 000 utilisateurs actifs, 684 000 pages vues",
       "Google Analytics en temps réel : 1 504 utilisateurs actifs en 30 minutes, à une heure de pointe",
-      "Supabase : 1,8 million de requêtes API en 24 heures",
-      "Google Search Console : 121 000 clics en 28 jours",
+      "Supabase, 26–27/11/2026 : 7 244 429 requêtes en 24 heures, 99,0 % de réussite",
+      "Google Search Console, 28 jours jusqu'au 27/11/2026 : 217 000 clics, 1,09 million d'impressions, 20 % de taux de clic",
     ],
   },
   caakus: {

@@ -5,8 +5,8 @@ import { LINKS, SITE_COPY, SITE_LANGS, detectSiteLang, type SiteCopy, type SiteL
 import proofUsers from "@/assets/proof/caakus-supabase-users-nov29.webp";
 import proofGa from "@/assets/proof/caakus-analytics-2026.webp";
 import proofRealtime from "@/assets/proof/caakus-analytics-realtime.webp";
-import proofRequests from "@/assets/proof/caakus-supabase-24h.webp";
-import proofGsc from "@/assets/proof/caakus-search-console.webp";
+import proofRequests from "@/assets/proof/caakus-supabase-7m-requests.webp";
+import proofGsc from "@/assets/proof/caakus-search-console-nov.webp";
 
 /* ---------- language ---------- */
 export function useSiteLang() {
