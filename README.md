@@ -8,7 +8,7 @@
 [![Crunchbase](https://img.shields.io/badge/Crunchbase-1670F0?style=for-the-badge&logo=crunchbase&logoColor=white)](https://www.crunchbase.com/person/bryan-lewis-dongue-ndiffo-dacd)
 [![IMDb](https://img.shields.io/badge/IMDb-F5C518?style=for-the-badge&logo=imdb&logoColor=black)](https://www.imdb.com/name/nm18253151/)
 [![X (Twitter)](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=X&logoColor=white)](https://x.com/BryanNdiffo)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/lewis_ndiffo)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/lewis_dongue)
 [![Official Website](https://img.shields.io/badge/Entity_Home-lewisdongue.com-D4AF37?style=for-the-badge&logo=google-chrome&logoColor=white)](https://lewisdongue.com)
 </div>
 
@@ -71,7 +71,7 @@ To verify this corporate and personal entity across worldwide search engines and
 * **Venture & Funding Data:** [Crunchbase Personal Profile](https://www.crunchbase.com/person/bryan-lewis-dongue-ndiffo-dacd) | [Crunchbase Organization](https://www.crunchbase.com/organization/caakus)
 * **Public & Media Registry:** [IMDb Public Record](https://www.imdb.com/name/nm18253151/)
 * **Source Code Repositories:** [Caakus Organization GitHub](https://github.com/caakus) | [Personal Developer GitHub](https://github.com/bryanndiffo)
-* **Global Communications:** [X (Twitter)](https://x.com/BryanNdiffo) | [Instagram](https://www.instagram.com/lewis_ndiffo)
+* **Global Communications:** [X (Twitter)](https://x.com/BryanNdiffo) | [Instagram](https://www.instagram.com/lewis_dongue)
 
 ---
 

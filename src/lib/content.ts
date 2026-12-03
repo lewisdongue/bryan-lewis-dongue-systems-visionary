@@ -43,9 +43,9 @@ export const PROFILES = [
   { name: "Crunchbase — Caakus", url: "https://www.crunchbase.com/organization/caakus" },
   { name: "IMDb", url: "https://www.imdb.com/name/nm18253151/" },
   { name: "X / Twitter", url: "https://x.com/BryanNdiffo" },
-  { name: "Instagram", url: "https://www.instagram.com/lewis_ndiffo" },
+  { name: "Instagram", url: "https://www.instagram.com/lewis_dongue" },
   { name: "TikTok", url: "https://www.tiktok.com/@lewis_dongue" },
-  { name: "YouTube", url: "https://www.youtube.com/channel/UCAHR06E3J9V6i1B0jJyhEOQ" },
+  { name: "YouTube", url: "https://www.youtube.com/@Lewis_Dongue" },
 ];
 
 type Section = { id: string; eyebrow: string; title: string; paragraphs: string[] };
