@@ -8,6 +8,7 @@ import {
   GrowthChart,
   LiveStats,
   ProofGallery,
+  PressList,
   Projects,
   Section,
   SiteFooter,
@@ -270,6 +271,7 @@ function Home() {
 
       <Section id="proof" title={t.proof.title} lead={t.proof.lead}>
         <ProofGallery t={t} />
+        <PressList lang={lang} />
       </Section>
 
       <Section title={t.skills.title}>

@@ -201,6 +201,33 @@ export function GrowthChart({ t, lang, stats }: { t: SiteCopy; lang: SiteLang; s
 
 const PROOF = [proofUsers, proofGa, proofRealtime, proofRequests, proofGsc];
 
+const PRESS = [
+  { outlet: "MMI News", title: "Cameroonian Student Builds Video Chat Platform With More Than 54,000 Sign-ups", href: "https://mimimefoinfos.com/caakus-ai-video-chat-bryan-lewis-dongue-ndiffo/" },
+  { outlet: "MMI News · Facebook", title: "6,000+ reactions on the MMI News post about Caakus", href: "https://www.facebook.com/share/1859qKCHY5/?mibextid=wwXIfr" },
+  { outlet: "Wormser Zeitung", title: "Wormser entwickelt neue Onlineplattform Caakus", href: "https://www.wormser-zeitung.de/lokales/worms/stadt-worms/wormser-entwickelt-neue-onlineplattform-caakus-6767894" },
+  { outlet: "Socialnetlink", title: "Real-time AI translation: erasing the language barrier", href: "https://www.socialnetlink.org/2026/11/13/real-time-ai-translation-language-barrier-caakus/" },
+  { outlet: "Impact Média", title: "Impact Média on Lewis and Caakus", href: "https://lnkd.in/p/e5f4cGEq" },
+];
+const PRESS_TITLE: Record<string, string> = { en: "In the press", de: "In der Presse", fr: "Dans la presse" };
+const PRESS_READ: Record<string, string> = { en: "Read", de: "Lesen", fr: "Lire" };
+
+export function PressList({ lang }: { lang: string }) {
+  return (
+    <div className="mt-10">
+      <h3 className="text-[22px] font-bold tracking-[-0.02em]">{PRESS_TITLE[lang] || PRESS_TITLE.en}</h3>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        {PRESS.map((a) => (
+          <a key={a.href} href={a.href} target="_blank" rel="noopener" className="s-raise s-press block rounded-[20px] p-5">
+            <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[var(--s-muted)]">{a.outlet}</p>
+            <p className="mt-1.5 text-[16px] font-semibold leading-snug">{a.title}</p>
+            <p className="mt-2 text-[13.5px] font-semibold">{PRESS_READ[lang] || PRESS_READ.en} →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ProofGallery({ t, count = 5 }: { t: SiteCopy; count?: number }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
