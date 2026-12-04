@@ -40,11 +40,11 @@ export const LINKS = {
  * update these values and `asOf` once a week.
  */
 export const STATS = {
-  asOf: "2026-11-29",
-  accounts: 106018,
-  matches: 556457,
+  asOf: "2026-12-04",
+  accounts: 134680,
+  matches: 711865,
   countries: 215,
-  signups24h: 7391,
+  signups24h: 8279,
   /** New members per day (full days only) */
   growth: [
     { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
