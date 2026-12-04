@@ -139,11 +139,11 @@ const en: SiteCopy = {
     title: "Proof, not promises",
     lead: "Unedited screenshots from the tools I run Caakus with. Names and emails are blurred.",
     captions: [
-      "Supabase, 29 Nov 2026: 104,600 users, a new sign-up every few seconds",
-      "Google Analytics, 2026: 179,000 active users, 684,000 page views",
+      "Supabase, 4 Dec 2026: 135,300 users, a new sign-up every few seconds",
+      "Google Analytics, 2026 to 4 Dec: 231,000 active users, 932,000 page views",
       "Google Analytics real time: 1,504 active users in 30 minutes, at a busy hour",
       "Supabase, 26–27 Nov 2026: 7,244,429 requests in 24 hours, 99.0% success rate",
-      "Google Search Console, 28 days to 27 Nov 2026: 217,000 clicks, 1.09 million impressions, 20% click-through rate",
+      "Google Search Console, 3 months to 3 Dec 2026: 307,000 clicks, 1.61 million impressions, 19.1% click-through rate",
     ],
   },
   caakus: {
@@ -172,7 +172,7 @@ const en: SiteCopy = {
     {
       name: "Caakus",
       role: "My company · founder and sole developer",
-      summary: "AI live video chat with translated subtitles and on-device moderation. 100,000+ members in 30 days, first paying customers in October 2026.",
+      summary: "AI live video chat with translated subtitles and on-device moderation. 135,000+ members, first paying customers in October 2026.",
       points: ["Real-time video at scale", "On-device AI", "Payments and subscriptions"],
       stack: STACK_CAAKUS,
       link: { label: "Open Caakus", href: LINKS.caakus },
@@ -267,11 +267,11 @@ const de: SiteCopy = {
     title: "Belege statt Versprechen",
     lead: "Unbearbeitete Screenshots aus den Tools, mit denen ich Caakus betreibe. Namen und E-Mails sind unkenntlich gemacht.",
     captions: [
-      "Supabase, 29.11.2026: 104.600 Nutzer, alle paar Sekunden eine neue Registrierung",
-      "Google Analytics, 2026: 179.000 aktive Nutzer, 684.000 Seitenaufrufe",
+      "Supabase, 4.12.2026: 135.300 Nutzer, alle paar Sekunden eine neue Registrierung",
+      "Google Analytics, 2026 bis 4.12.: 231.000 aktive Nutzer, 932.000 Seitenaufrufe",
       "Google Analytics in Echtzeit: 1.504 aktive Nutzer in 30 Minuten, zur Stoßzeit",
       "Supabase, 26.–27.11.2026: 7.244.429 Anfragen in 24 Stunden, 99,0 % Erfolgsquote",
-      "Google Search Console, 28 Tage bis 27.11.2026: 217.000 Klicks, 1,09 Mio. Impressionen, 20 % Klickrate",
+      "Google Search Console, 3 Monate bis 3.12.2026: 307.000 Klicks, 1,61 Mio. Impressionen, 19,1 % Klickrate",
     ],
   },
   caakus: {
@@ -300,7 +300,7 @@ const de: SiteCopy = {
     {
       name: "Caakus",
       role: "Mein Unternehmen · Gründer und einziger Entwickler",
-      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 100.000 Mitglieder in 30 Tagen, erste zahlende Kunden seit Oktober 2026.",
+      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 135.000 Mitglieder, erste zahlende Kunden seit Oktober 2026.",
       points: ["Echtzeit-Video im großen Maßstab", "KI auf dem Gerät", "Zahlungen und Abos"],
       stack: STACK_CAAKUS,
       link: { label: "Caakus öffnen", href: LINKS.caakus },
@@ -391,11 +391,11 @@ const fr: SiteCopy = {
     title: "Des preuves, pas des promesses",
     lead: "Captures d'écran non retouchées des outils avec lesquels je fais tourner Caakus. Noms et emails floutés.",
     captions: [
-      "Supabase, 29/11/2026 : 104 600 utilisateurs, une inscription toutes les quelques secondes",
-      "Google Analytics, 2026 : 179 000 utilisateurs actifs, 684 000 pages vues",
+      "Supabase, 04/12/2026 : 135 300 utilisateurs, une inscription toutes les quelques secondes",
+      "Google Analytics, 2026 jusqu'au 4/12 : 231 000 utilisateurs actifs, 932 000 pages vues",
       "Google Analytics en temps réel : 1 504 utilisateurs actifs en 30 minutes, à une heure de pointe",
       "Supabase, 26–27/11/2026 : 7 244 429 requêtes en 24 heures, 99,0 % de réussite",
-      "Google Search Console, 28 jours jusqu'au 27/11/2026 : 217 000 clics, 1,09 million d'impressions, 20 % de taux de clic",
+      "Google Search Console, 3 mois jusqu'au 03/12/2026 : 307 000 clics, 1,61 million d'impressions, 19,1 % de taux de clic",
     ],
   },
   caakus: {
@@ -424,7 +424,7 @@ const fr: SiteCopy = {
     {
       name: "Caakus",
       role: "Mon entreprise · fondateur et seul développeur",
-      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 100 000 membres en 30 jours, premiers clients payants depuis octobre 2026.",
+      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 135 000 membres, premiers clients payants depuis octobre 2026.",
       points: ["Vidéo temps réel à grande échelle", "IA sur l'appareil", "Paiements et abonnements"],
       stack: STACK_CAAKUS,
       link: { label: "Ouvrir Caakus", href: LINKS.caakus },
