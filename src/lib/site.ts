@@ -40,11 +40,11 @@ export const LINKS = {
  * update these values and `asOf` once a week.
  */
 export const STATS = {
-  asOf: "2026-12-04",
-  accounts: 134680,
-  matches: 711865,
+  asOf: "2026-12-08",
+  accounts: 181228,
+  matches: 826554,
   countries: 215,
-  signups24h: 8279,
+  signups24h: 6672,
   /** New members per day (full days only) */
   growth: [
     { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
@@ -56,7 +56,10 @@ export const STATS = {
     { date: "2026-11-17", users: 589 }, { date: "2026-11-18", users: 522 }, { date: "2026-11-19", users: 520 },
     { date: "2026-11-20", users: 491 }, { date: "2026-11-21", users: 681 }, { date: "2026-11-22", users: 674 },
     { date: "2026-11-23", users: 625 }, { date: "2026-11-24", users: 643 }, { date: "2026-11-25", users: 7858 },
-    { date: "2026-11-26", users: 15310 }, { date: "2026-11-27", users: 11589 }, { date: "2026-11-28", users: 10789 },
+    { date: "2026-11-26", users: 15310 }, { date: "2026-11-27", users: 11589 }, { date: "2026-11-28", users: 10789 }, { date: "2026-11-29", users: 6538 },
+    { date: "2026-11-30", users: 6416 }, { date: "2026-12-01", users: 6248 }, { date: "2026-12-02", users: 4283 },
+    { date: "2026-12-03", users: 7369 }, { date: "2026-12-04", users: 7677 }, { date: "2026-12-05", users: 9769 },
+    { date: "2026-12-06", users: 14081 }, { date: "2026-12-07", users: 10741 },
   ],
 };
 
@@ -139,10 +142,10 @@ const en: SiteCopy = {
     title: "Proof, not promises",
     lead: "Unedited screenshots from the tools I run Caakus with. Names and emails are blurred.",
     captions: [
-      "Supabase, 4 Dec 2026: 135,300 users, a new sign-up every few seconds",
-      "Google Analytics, 2026 to 4 Dec: 231,000 active users, 932,000 page views",
+      "Supabase, 8 Dec 2026: 181,100 users, a new sign-up every few seconds",
+      "Google Analytics, 2026 to 8 Dec: 310,000 active users, 344,000 sessions, 1.3 million page views",
       "Google Analytics real time: 1,504 active users in 30 minutes, at a busy hour",
-      "Supabase, 26–27 Nov 2026: 7,244,429 requests in 24 hours, 99.0% success rate",
+      "Supabase, 1–8 Dec 2026: 24,097,942 requests in 7 days, 98.7% success rate",
       "Google Search Console, 3 months to 3 Dec 2026: 307,000 clicks, 1.61 million impressions, 19.1% click-through rate",
     ],
   },
@@ -172,7 +175,7 @@ const en: SiteCopy = {
     {
       name: "Caakus",
       role: "My company · founder and sole developer",
-      summary: "AI live video chat with translated subtitles and on-device moderation. 135,000+ members, first paying customers in October 2026.",
+      summary: "AI live video chat with translated subtitles and on-device moderation. 180,000+ members, first paying customers in October 2026.",
       points: ["Real-time video at scale", "On-device AI", "Payments and subscriptions"],
       stack: STACK_CAAKUS,
       link: { label: "Open Caakus", href: LINKS.caakus },
@@ -267,10 +270,10 @@ const de: SiteCopy = {
     title: "Belege statt Versprechen",
     lead: "Unbearbeitete Screenshots aus den Tools, mit denen ich Caakus betreibe. Namen und E-Mails sind unkenntlich gemacht.",
     captions: [
-      "Supabase, 4.12.2026: 135.300 Nutzer, alle paar Sekunden eine neue Registrierung",
-      "Google Analytics, 2026 bis 4.12.: 231.000 aktive Nutzer, 932.000 Seitenaufrufe",
+      "Supabase, 8.12.2026: 181.100 Nutzer, alle paar Sekunden eine neue Registrierung",
+      "Google Analytics, 2026 bis 8.12.: 310.000 aktive Nutzer, 344.000 Sitzungen, 1,3 Mio. Seitenaufrufe",
       "Google Analytics in Echtzeit: 1.504 aktive Nutzer in 30 Minuten, zur Stoßzeit",
-      "Supabase, 26.–27.11.2026: 7.244.429 Anfragen in 24 Stunden, 99,0 % Erfolgsquote",
+      "Supabase, 1.–8.12.2026: 24.097.942 Anfragen in 7 Tagen, 98,7 % Erfolgsquote",
       "Google Search Console, 3 Monate bis 3.12.2026: 307.000 Klicks, 1,61 Mio. Impressionen, 19,1 % Klickrate",
     ],
   },
@@ -300,7 +303,7 @@ const de: SiteCopy = {
     {
       name: "Caakus",
       role: "Mein Unternehmen · Gründer und einziger Entwickler",
-      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 135.000 Mitglieder, erste zahlende Kunden seit Oktober 2026.",
+      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 180.000 Mitglieder, erste zahlende Kunden seit Oktober 2026.",
       points: ["Echtzeit-Video im großen Maßstab", "KI auf dem Gerät", "Zahlungen und Abos"],
       stack: STACK_CAAKUS,
       link: { label: "Caakus öffnen", href: LINKS.caakus },
@@ -391,10 +394,10 @@ const fr: SiteCopy = {
     title: "Des preuves, pas des promesses",
     lead: "Captures d'écran non retouchées des outils avec lesquels je fais tourner Caakus. Noms et emails floutés.",
     captions: [
-      "Supabase, 04/12/2026 : 135 300 utilisateurs, une inscription toutes les quelques secondes",
-      "Google Analytics, 2026 jusqu'au 4/12 : 231 000 utilisateurs actifs, 932 000 pages vues",
+      "Supabase, 08/12/2026 : 181 100 utilisateurs, une inscription toutes les quelques secondes",
+      "Google Analytics, 2026 jusqu'au 8/12 : 310 000 utilisateurs actifs, 344 000 sessions, 1,3 million de pages vues",
       "Google Analytics en temps réel : 1 504 utilisateurs actifs en 30 minutes, à une heure de pointe",
-      "Supabase, 26–27/11/2026 : 7 244 429 requêtes en 24 heures, 99,0 % de réussite",
+      "Supabase, 1–8/12/2026 : 24 097 942 requêtes en 7 jours, 98,7 % de réussite",
       "Google Search Console, 3 mois jusqu'au 03/12/2026 : 307 000 clics, 1,61 million d'impressions, 19,1 % de taux de clic",
     ],
   },
@@ -424,7 +427,7 @@ const fr: SiteCopy = {
     {
       name: "Caakus",
       role: "Mon entreprise · fondateur et seul développeur",
-      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 135 000 membres, premiers clients payants depuis octobre 2026.",
+      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 180 000 membres, premiers clients payants depuis octobre 2026.",
       points: ["Vidéo temps réel à grande échelle", "IA sur l'appareil", "Paiements et abonnements"],
       stack: STACK_CAAKUS,
       link: { label: "Ouvrir Caakus", href: LINKS.caakus },

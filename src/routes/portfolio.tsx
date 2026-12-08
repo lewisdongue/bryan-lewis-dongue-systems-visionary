@@ -23,7 +23,7 @@ const PORTFOLIO_SCHEMA = {
   "@type": "CollectionPage",
   name: "Engineering Portfolio — Bryan Lewis Dongue Ndiffo",
   description:
-    "Engineering portfolio of Bryan Lewis Dongue Ndiffo: Caakus AI video chat platform (130,000+ members, 700,000+ video matches), HappyClash client platform and Dadadu mobile app.",
+    "Engineering portfolio of Bryan Lewis Dongue Ndiffo: Caakus AI video chat platform (180,000+ members, 820,000+ video matches), HappyClash client platform and Dadadu mobile app.",
   url: "https://www.lewisdongue.com/portfolio",
   about: { "@type": "Person", name: "Bryan Lewis Dongue Ndiffo", url: "https://www.lewisdongue.com/" },
   hasPart: [
@@ -63,7 +63,7 @@ export const Route = createFileRoute("/portfolio")({
       {
         name: "description",
         content:
-          "Engineering portfolio of Bryan Lewis Dongue Ndiffo, open to a Werkstudent role in software development: Caakus AI video chat (130,000+ members), HappyClash and Dadadu.",
+          "Engineering portfolio of Bryan Lewis Dongue Ndiffo, open to a Werkstudent role in software development: Caakus AI video chat (180,000+ members), HappyClash and Dadadu.",
       },
       { property: "og:title", content: "Engineering Portfolio — Bryan Lewis Dongue Ndiffo" },
       {
