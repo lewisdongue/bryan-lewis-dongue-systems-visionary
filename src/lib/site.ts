@@ -44,7 +44,8 @@ export const STATS = {
   accounts: 181228,
   matches: 826554,
   countries: 215,
-  signups24h: 6672,
+  /** Average new accounts per day, last 4 full days (Dec 4–7 2026: 10,868) — shown rounded down */
+  signups24h: 10000,
   /** New members per day (full days only) */
   growth: [
     { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
@@ -130,7 +131,7 @@ const en: SiteCopy = {
     members: "members",
     matches: "video matches",
     countries: "countries and territories",
-    signups24h: "new members in the last 24 h",
+    signups24h: "new accounts per day on average (last 4 days)",
   },
   growth: {
     title: "New members per day",
@@ -258,7 +259,7 @@ const de: SiteCopy = {
     members: "Mitglieder",
     matches: "Video-Matches",
     countries: "Länder und Gebiete",
-    signups24h: "neue Mitglieder in 24 Std.",
+    signups24h: "neue Konten pro Tag im Schnitt (letzte 4 Tage)",
   },
   growth: {
     title: "Neue Mitglieder pro Tag",
@@ -382,7 +383,7 @@ const fr: SiteCopy = {
     members: "membres",
     matches: "rencontres vidéo",
     countries: "pays et territoires",
-    signups24h: "nouveaux membres en 24 h",
+    signups24h: "comptes créés par jour en moyenne (4 derniers jours)",
   },
   growth: {
     title: "Nouveaux membres par jour",

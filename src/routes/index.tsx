@@ -27,6 +27,8 @@ import engineer from "@/assets/bryan-lewis-dongue-ndiffo-software-engineer.jpg";
 import leadership from "@/assets/bryan-lewis-dongue-ndiffo-leadership.jpg";
 import workspace from "@/assets/bryan-lewis-dongue-ndiffo-workspace.jpg";
 import official from "@/assets/bryan-lewis-dongue-ndiffo-official.jpg";
+import pressPhoto from "@/assets/bryan-lewis-dongue-ndiffo-press-photo.jpg";
+import pressPortrait from "@/assets/bryan-lewis-dongue-ndiffo-press-portrait.jpg";
 
 const PHOTOS = [
   { src: ceo, alt: "Bryan Lewis Dongue Ndiffo, CEO of Caakus" },
@@ -38,6 +40,13 @@ const PHOTOS = [
   { src: workspace, alt: "Bryan Lewis Dongue Ndiffo in his workspace" },
   { src: official, alt: "Bryan Lewis Dongue Ndiffo, official portrait" },
 ];
+
+// Official press photos (Dec 8 2026): shown first in Media; the others sit under "More photos".
+const PRESS_PHOTOS = [
+  { src: pressPhoto, alt: "Bryan Lewis Dongue Ndiffo, founder of Caakus, official press photo" },
+  { src: pressPortrait, alt: "Bryan Lewis Dongue Ndiffo, founder of Caakus, press portrait" },
+];
+const MORE_PHOTOS: Record<string, string> = { en: "More photos", de: "Weitere Fotos", fr: "Plus de photos" };
 
 const KG_ID = "https://g.co/kg/g/11yzdg014n";
 const SITE_URL = "/";
@@ -258,7 +267,21 @@ function Home() {
       </Section>
 
       <Section id="media" title={t.media.title} lead={t.media.lead}>
-        <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
+        <div className="grid grid-cols-2 items-start gap-3 sm:gap-4 md:max-w-3xl">
+          {PRESS_PHOTOS.map((p) => (
+            <figure key={p.src} className="s-raise rounded-[24px] p-2.5">
+              <a href={p.src} target="_blank" rel="noopener" className="s-sunk block overflow-hidden rounded-[18px] p-1">
+                <img src={p.src} alt={p.alt} loading="lazy" className="block h-auto w-full rounded-[14px]" />
+              </a>
+            </figure>
+          ))}
+        </div>
+        <details className="group mt-5">
+          <summary className="s-raise inline-flex cursor-pointer list-none items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold [&::-webkit-details-marker]:hidden">
+            {MORE_PHOTOS[lang] || MORE_PHOTOS.en}
+            <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+        <div className="mt-4 columns-2 gap-4 md:columns-3 lg:columns-4">
           {PHOTOS.map((p) => (
             <figure key={p.src} className="s-raise mb-4 break-inside-avoid rounded-[24px] p-2.5">
               <a href={p.src} target="_blank" rel="noopener" className="s-sunk block overflow-hidden rounded-[18px] p-1">
@@ -267,6 +290,7 @@ function Home() {
             </figure>
           ))}
         </div>
+        </details>
       </Section>
 
       <Section id="proof" title={t.proof.title} lead={t.proof.lead}>
