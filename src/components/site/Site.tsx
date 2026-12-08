@@ -12,6 +12,8 @@ import proofGa from "@/assets/proof/caakus-analytics-dec8.webp";
 import proofRealtime from "@/assets/proof/caakus-analytics-realtime-dec8.webp";
 import proofRequests from "@/assets/proof/caakus-supabase-requests-dec8.webp";
 import proofGsc from "@/assets/proof/caakus-search-console-dec8.webp";
+import pressImpact from "@/assets/proof/press-impact-media.webp";
+import pressMmiFb from "@/assets/proof/press-mmi-facebook.webp";
 
 /* ---------- language ---------- */
 export function useSiteLang() {
@@ -201,12 +203,12 @@ export function GrowthChart({ t, lang, stats }: { t: SiteCopy; lang: SiteLang; s
 
 const PROOF = [proofUsers, proofGa, proofRealtime, proofRequests, proofGsc];
 
-const PRESS = [
+const PRESS: { outlet: string; title: string; href: string; stat?: string; img?: string }[] = [
   { outlet: "MMI News", title: "Cameroonian Student Builds Video Chat Platform With More Than 54,000 Sign-ups", href: "https://mimimefoinfos.com/caakus-ai-video-chat-bryan-lewis-dongue-ndiffo/" },
-  { outlet: "MMI News · Facebook", title: "6,000+ reactions on the MMI News post about Caakus", href: "https://www.facebook.com/share/1859qKCHY5/?mibextid=wwXIfr" },
+  { outlet: "MMI News · Facebook", title: "Cameroonian student builds video chat platform with more than 54,000 sign-ups", stat: "7,300+ reactions · 518 comments · 129 shares", img: pressMmiFb, href: "https://www.facebook.com/share/1859qKCHY5/?mibextid=wwXIfr" },
   { outlet: "Wormser Zeitung", title: "Wormser entwickelt neue Onlineplattform Caakus", href: "https://www.wormser-zeitung.de/lokales/worms/stadt-worms/wormser-entwickelt-neue-onlineplattform-caakus-6767894" },
   { outlet: "Socialnetlink", title: "Real-time AI translation: erasing the language barrier", href: "https://www.socialnetlink.org/2026/11/13/real-time-ai-translation-language-barrier-caakus/" },
-  { outlet: "Impact Média", title: "Impact Média on Lewis and Caakus", href: "https://lnkd.in/p/e5f4cGEq" },
+  { outlet: "Impact Media · LinkedIn", title: "23-year-old Cameroonian builds a video chat platform that translates conversations in real time, reaching over 54,000 users in under a month", stat: "6,800+ reactions · 214 comments · 272 reposts", img: pressImpact, href: "https://lnkd.in/p/e5f4cGEq" },
 ];
 const PRESS_TITLE: Record<string, string> = { en: "In the press", de: "In der Presse", fr: "Dans la presse" };
 const PRESS_READ: Record<string, string> = { en: "Read", de: "Lesen", fr: "Lire" };
@@ -216,10 +218,16 @@ export function PressList({ lang }: { lang: string }) {
     <div className="mt-10">
       <h3 className="text-[22px] font-bold tracking-[-0.02em]">{PRESS_TITLE[lang] || PRESS_TITLE.en}</h3>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
-        {PRESS.map((a) => (
+        {[...PRESS].sort((x, y) => Number(!!y.img) - Number(!!x.img)).map((a) => (
           <a key={a.href} href={a.href} target="_blank" rel="noopener" className="s-raise s-press block rounded-[20px] p-5">
+            {a.img && (
+              <span className="s-sunk mb-4 block overflow-hidden rounded-[14px] p-1">
+                <img src={a.img} alt={`${a.outlet}: ${a.title}`} loading="lazy" className="block max-h-[420px] w-full rounded-[10px] bg-white object-contain" />
+              </span>
+            )}
             <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[var(--s-muted)]">{a.outlet}</p>
             <p className="mt-1.5 text-[16px] font-semibold leading-snug">{a.title}</p>
+            {a.stat && <p className="mt-1.5 text-[13px] text-[var(--s-muted)]">{a.stat}</p>}
             <p className="mt-2 text-[13.5px] font-semibold">{PRESS_READ[lang] || PRESS_READ.en} →</p>
           </a>
         ))}
