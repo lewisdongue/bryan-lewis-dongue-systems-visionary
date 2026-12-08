@@ -146,7 +146,7 @@ const en: SiteCopy = {
       "Google Analytics, 2026 to 8 Dec: 310,000 active users, 344,000 sessions, 1.3 million page views",
       "Google Analytics real time: 1,504 active users in 30 minutes, at a busy hour",
       "Supabase, 1–8 Dec 2026: 24,097,942 requests in 7 days, 98.7% success rate",
-      "Google Search Console, 3 months to 3 Dec 2026: 307,000 clicks, 1.61 million impressions, 19.1% click-through rate",
+      "Google Search Console, last 3 months to Dec 2026: 410,000 clicks, 2.19 million impressions, 18.7% click-through rate, average position 7.5",
     ],
   },
   caakus: {
@@ -274,7 +274,7 @@ const de: SiteCopy = {
       "Google Analytics, 2026 bis 8.12.: 310.000 aktive Nutzer, 344.000 Sitzungen, 1,3 Mio. Seitenaufrufe",
       "Google Analytics in Echtzeit: 1.504 aktive Nutzer in 30 Minuten, zur Stoßzeit",
       "Supabase, 1.–8.12.2026: 24.097.942 Anfragen in 7 Tagen, 98,7 % Erfolgsquote",
-      "Google Search Console, 3 Monate bis 3.12.2026: 307.000 Klicks, 1,61 Mio. Impressionen, 19,1 % Klickrate",
+      "Google Search Console, letzte 3 Monate bis Dez. 2026: 410.000 Klicks, 2,19 Mio. Impressionen, 18,7 % Klickrate, durchschnittliche Position 7,5",
     ],
   },
   caakus: {
@@ -398,7 +398,7 @@ const fr: SiteCopy = {
       "Google Analytics, 2026 jusqu'au 8/12 : 310 000 utilisateurs actifs, 344 000 sessions, 1,3 million de pages vues",
       "Google Analytics en temps réel : 1 504 utilisateurs actifs en 30 minutes, à une heure de pointe",
       "Supabase, 1–8/12/2026 : 24 097 942 requêtes en 7 jours, 98,7 % de réussite",
-      "Google Search Console, 3 mois jusqu'au 03/12/2026 : 307 000 clics, 1,61 million d'impressions, 19,1 % de taux de clic",
+      "Google Search Console, 3 derniers mois jusqu'à déc. 2026 : 410 000 clics, 2,19 millions d'impressions, 18,7 % de taux de clic, position moyenne 7,5",
     ],
   },
   caakus: {

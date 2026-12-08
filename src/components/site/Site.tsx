@@ -9,9 +9,9 @@ import dadaduLogo from "@/assets/dadadu-logo.jpg";
 const LOGOS: Record<string, string> = { Caakus: caakusLogo, HappyClash: happyclashLogo, Dadadu: dadaduLogo };
 import proofUsers from "@/assets/proof/caakus-supabase-users-dec8.webp";
 import proofGa from "@/assets/proof/caakus-analytics-dec8.webp";
-import proofRealtime from "@/assets/proof/caakus-analytics-realtime.webp";
+import proofRealtime from "@/assets/proof/caakus-analytics-realtime-dec8.webp";
 import proofRequests from "@/assets/proof/caakus-supabase-requests-dec8.webp";
-import proofGsc from "@/assets/proof/caakus-search-console-dec.webp";
+import proofGsc from "@/assets/proof/caakus-search-console-dec8.webp";
 
 /* ---------- language ---------- */
 export function useSiteLang() {
