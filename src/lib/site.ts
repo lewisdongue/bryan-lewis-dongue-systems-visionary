@@ -122,7 +122,7 @@ const en: SiteCopy = {
     eyebrow: "Software developer · Founder of Caakus · Worms, Germany",
     title: "I build software that people actually use.",
     lead: (m, c) =>
-      `I'm Bryan Lewis Dongue Ndiffo, 23, a computer science student at Hochschule Worms. I designed, coded and run Caakus on my own: an AI video chat platform with ${m} users in ${c} countries, grown without a single paid ad.`,
+      `I'm Bryan Lewis Dongue Ndiffo, 23, a computer science student at Hochschule Worms. I designed, coded and run Caakus on my own: an AI video chat platform with ${m} users in ${c} countries and territories, grown without a single paid ad.`,
     open: "Open to a Werkstudent role in software development · Rhine-Main / Rhine-Neckar · remote",
     cv: "Download CV",
     email: "Email me",
@@ -251,7 +251,7 @@ const de: SiteCopy = {
     eyebrow: "Softwareentwickler · Gründer von Caakus · Worms",
     title: "Ich baue Software, die Menschen wirklich nutzen.",
     lead: (m, c) =>
-      `Ich bin Bryan Lewis Dongue Ndiffo, 23, und studiere Informatik an der Hochschule Worms. Caakus habe ich allein konzipiert, programmiert und betreibe es: eine KI-Videochat-Plattform mit ${m} Nutzern in ${c} Ländern, gewachsen ohne einen einzigen bezahlten Werbeeuro.`,
+      `Ich bin Bryan Lewis Dongue Ndiffo, 23, und studiere Informatik an der Hochschule Worms. Caakus habe ich allein konzipiert, programmiert und betreibe es: eine KI-Videochat-Plattform mit ${m} Nutzern in ${c} Ländern und Gebieten, gewachsen ohne einen einzigen bezahlten Werbeeuro.`,
     open: "Offen für eine Werkstudentenstelle in der Softwareentwicklung · Rhein-Main / Rhein-Neckar · remote",
     cv: "Lebenslauf (PDF)",
     email: "E-Mail schreiben",
@@ -376,7 +376,7 @@ const fr: SiteCopy = {
     eyebrow: "Développeur · Fondateur de Caakus · Worms, Allemagne",
     title: "Je construis des logiciels que les gens utilisent vraiment.",
     lead: (m, c) =>
-      `Je suis Bryan Lewis Dongue Ndiffo, 23 ans, étudiant en informatique à la Hochschule Worms. J'ai conçu, codé et je fais tourner Caakus seul : une plateforme de chat vidéo avec IA qui compte ${m} utilisateurs dans ${c} pays, sans un seul euro de publicité.`,
+      `Je suis Bryan Lewis Dongue Ndiffo, 23 ans, étudiant en informatique à la Hochschule Worms. J'ai conçu, codé et je fais tourner Caakus seul : une plateforme de chat vidéo avec IA qui compte ${m} utilisateurs dans ${c} pays et territoires, sans un seul euro de publicité.`,
     open: "Ouvert à un poste de Werkstudent en développement logiciel · Rhin-Main / Rhin-Neckar · à distance",
     cv: "Télécharger mon CV",
     email: "M'écrire",
