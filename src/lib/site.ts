@@ -40,12 +40,12 @@ export const LINKS = {
  * update these values and `asOf` once a week.
  */
 export const STATS = {
-  asOf: "2026-12-08",
-  accounts: 181228,
-  matches: 826554,
+  asOf: "2026-12-16",
+  accounts: 230623,
+  matches: 886305,
   countries: 215,
-  /** Average new accounts per day, last 4 full days (Dec 4–7 2026: 10,868) — shown rounded down */
-  signups24h: 10000,
+  /** Average new accounts per day, last 7 full days (Dec 9–15 2026: 6,440) — shown rounded down */
+  signups24h: 6000,
   /** New members per day (full days only) */
   growth: [
     { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
@@ -61,6 +61,9 @@ export const STATS = {
     { date: "2026-11-30", users: 6416 }, { date: "2026-12-01", users: 6248 }, { date: "2026-12-02", users: 4283 },
     { date: "2026-12-03", users: 7369 }, { date: "2026-12-04", users: 7677 }, { date: "2026-12-05", users: 9769 },
     { date: "2026-12-06", users: 14081 }, { date: "2026-12-07", users: 10741 },
+    { date: "2026-12-08", users: 6916 }, { date: "2026-12-09", users: 6590 }, { date: "2026-12-10", users: 7280 },
+    { date: "2026-12-11", users: 7458 }, { date: "2026-12-12", users: 7099 }, { date: "2026-12-13", users: 6781 },
+    { date: "2026-12-14", users: 5879 }, { date: "2026-12-15", users: 3991 },
   ],
 };
 
@@ -143,11 +146,12 @@ const en: SiteCopy = {
     title: "Proof, not promises",
     lead: "Unedited screenshots from the tools I run Caakus with. Names and emails are blurred.",
     captions: [
-      "Supabase, 8 Dec 2026: 181,100 users, a new sign-up every few seconds",
-      "Google Analytics, 2026 to 8 Dec: 310,000 active users, 344,000 sessions, 1.3 million page views",
+      "Supabase, 16 Dec 2026: 230,300 users, a new sign-up every few seconds",
+      "Google Analytics, 2026 to 16 Dec: 395,000 active users, 445,000 sessions, 1.7 million page views",
       "Google Analytics real time: 1,504 active users in 30 minutes, at a busy hour",
       "Supabase, 1–8 Dec 2026: 24,097,942 requests in 7 days, 98.7% success rate",
-      "Google Search Console, last 3 months to Dec 2026: 410,000 clicks, 2.19 million impressions, 18.7% click-through rate, average position 7.5",
+      "Google Search Console, last 3 months to 16 Dec 2026: 564,000 clicks, 3.25 million impressions, 17.3% click-through rate, average position 7.7",
+      "Cloudflare, 16 Nov to 16 Dec 2026: 507,770 unique visitors and 132.7 million requests in 30 days",
     ],
   },
   caakus: {
@@ -176,7 +180,7 @@ const en: SiteCopy = {
     {
       name: "Caakus",
       role: "My company · founder and sole developer",
-      summary: "AI live video chat with translated subtitles and on-device moderation. 180,000+ members, first paying customers in October 2026.",
+      summary: "AI live video chat with translated subtitles and on-device moderation. 230,000+ members, first paying customers in October 2026.",
       points: ["Real-time video at scale", "On-device AI", "Payments and subscriptions"],
       stack: STACK_CAAKUS,
       link: { label: "Open Caakus", href: LINKS.caakus },
@@ -271,11 +275,12 @@ const de: SiteCopy = {
     title: "Belege statt Versprechen",
     lead: "Unbearbeitete Screenshots aus den Tools, mit denen ich Caakus betreibe. Namen und E-Mails sind unkenntlich gemacht.",
     captions: [
-      "Supabase, 8.12.2026: 181.100 Nutzer, alle paar Sekunden eine neue Registrierung",
-      "Google Analytics, 2026 bis 8.12.: 310.000 aktive Nutzer, 344.000 Sitzungen, 1,3 Mio. Seitenaufrufe",
+      "Supabase, 16.12.2026: 230.300 Nutzer, alle paar Sekunden eine neue Registrierung",
+      "Google Analytics, 2026 bis 16.12.: 395.000 aktive Nutzer, 445.000 Sitzungen, 1,7 Mio. Seitenaufrufe",
       "Google Analytics in Echtzeit: 1.504 aktive Nutzer in 30 Minuten, zur Stoßzeit",
       "Supabase, 1.–8.12.2026: 24.097.942 Anfragen in 7 Tagen, 98,7 % Erfolgsquote",
-      "Google Search Console, letzte 3 Monate bis Dez. 2026: 410.000 Klicks, 2,19 Mio. Impressionen, 18,7 % Klickrate, durchschnittliche Position 7,5",
+      "Google Search Console, letzte 3 Monate bis 16.12.2026: 564.000 Klicks, 3,25 Mio. Impressionen, 17,3 % Klickrate, durchschnittliche Position 7,7",
+      "Cloudflare, 16.11. bis 16.12.2026: 507.770 einzelne Besucher und 132,7 Mio. Anfragen in 30 Tagen",
     ],
   },
   caakus: {
@@ -304,7 +309,7 @@ const de: SiteCopy = {
     {
       name: "Caakus",
       role: "Mein Unternehmen · Gründer und einziger Entwickler",
-      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 180.000 Mitglieder, erste zahlende Kunden seit Oktober 2026.",
+      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 230.000 Mitglieder, erste zahlende Kunden seit Oktober 2026.",
       points: ["Echtzeit-Video im großen Maßstab", "KI auf dem Gerät", "Zahlungen und Abos"],
       stack: STACK_CAAKUS,
       link: { label: "Caakus öffnen", href: LINKS.caakus },
@@ -395,11 +400,12 @@ const fr: SiteCopy = {
     title: "Des preuves, pas des promesses",
     lead: "Captures d'écran non retouchées des outils avec lesquels je fais tourner Caakus. Noms et emails floutés.",
     captions: [
-      "Supabase, 08/12/2026 : 181 100 utilisateurs, une inscription toutes les quelques secondes",
-      "Google Analytics, 2026 jusqu'au 8/12 : 310 000 utilisateurs actifs, 344 000 sessions, 1,3 million de pages vues",
+      "Supabase, 16/12/2026 : 230 300 utilisateurs, une inscription toutes les quelques secondes",
+      "Google Analytics, 2026 jusqu'au 16/12 : 395 000 utilisateurs actifs, 445 000 sessions, 1,7 million de pages vues",
       "Google Analytics en temps réel : 1 504 utilisateurs actifs en 30 minutes, à une heure de pointe",
       "Supabase, 1–8/12/2026 : 24 097 942 requêtes en 7 jours, 98,7 % de réussite",
-      "Google Search Console, 3 derniers mois jusqu'à déc. 2026 : 410 000 clics, 2,19 millions d'impressions, 18,7 % de taux de clic, position moyenne 7,5",
+      "Google Search Console, 3 derniers mois jusqu'au 16/12/2026 : 564 000 clics, 3,25 millions d'impressions, 17,3 % de taux de clic, position moyenne 7,7",
+      "Cloudflare, du 16/11 au 16/12/2026 : 507 770 visiteurs uniques et 132,7 millions de requêtes en 30 jours",
     ],
   },
   caakus: {
@@ -428,7 +434,7 @@ const fr: SiteCopy = {
     {
       name: "Caakus",
       role: "Mon entreprise · fondateur et seul développeur",
-      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 180 000 membres, premiers clients payants depuis octobre 2026.",
+      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 230 000 membres, premiers clients payants depuis octobre 2026.",
       points: ["Vidéo temps réel à grande échelle", "IA sur l'appareil", "Paiements et abonnements"],
       stack: STACK_CAAKUS,
       link: { label: "Ouvrir Caakus", href: LINKS.caakus },
