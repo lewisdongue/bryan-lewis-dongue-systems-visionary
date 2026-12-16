@@ -141,7 +141,7 @@ export function Buttons({ t }: { t: SiteCopy }) {
 
 export function LiveStats({ t, lang, stats }: { t: SiteCopy; lang: SiteLang; stats: CaakusStats; live?: boolean }) {
   const items = [
-    { v: stats.accounts, l: t.live.members },
+    { v: stats.accounts, l: t.live.users },
     { v: stats.matches, l: t.live.matches },
     { v: stats.countries, l: t.live.countries },
     { v: stats.signups24h, l: t.live.signups24h },

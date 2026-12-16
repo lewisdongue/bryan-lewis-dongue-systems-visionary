@@ -76,7 +76,7 @@ const personSchema = {
       nationality: { "@type": "Country", name: "Cameroon" },
       jobTitle: ["Founder", "Chief Executive Officer", "Software Developer"],
       description:
-        "Cameroonian software developer and founder of Caakus, an AI live video chat platform with more than 230,000 members, based in Worms, Germany, where he studies at Hochschule Worms.",
+        "Cameroonian software developer and founder of Caakus, an AI live video chat platform with more than 230,000 users, based in Worms, Germany, where he studies at Hochschule Worms.",
       knowsAbout: [
         "Systems architecture",
         "Distributed systems",
@@ -176,13 +176,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Bryan Lewis Dongue Ndiffo: software developer and founder of Caakus, an AI video chat platform with 230,000+ members. Student at Hochschule Worms, open to a Werkstudent role.",
+          "Bryan Lewis Dongue Ndiffo: software developer and founder of Caakus, an AI video chat platform with 230,000+ users. Student at Hochschule Worms, open to a Werkstudent role.",
       },
       { property: "og:title", content: "Bryan Lewis Dongue Ndiffo — Founder & CEO of Caakus" },
       {
         property: "og:description",
         content:
-          "Software developer and founder of Caakus: AI live video chat with 230,000+ members, built alone from Worms, Germany.",
+          "Software developer and founder of Caakus: AI live video chat with 230,000+ users, built alone from Worms, Germany.",
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "/" },

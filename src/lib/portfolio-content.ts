@@ -26,7 +26,7 @@ export type PortfolioCopy = {
     linkedin: string;
     projects: string;
   };
-  /** Order: registered members, API requests (24 h peak), countries, live video calls */
+  /** Order: registered users, API requests (24 h peak), countries, live video calls */
   stats: [PortfolioStat, PortfolioStat, PortfolioStat, PortfolioStat];
   labels: { concept: string; challenge: string; achievements: string; stack: string };
   projects: [PortfolioProject, PortfolioProject];
@@ -82,7 +82,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       projects: "See the projects",
     },
     stats: [
-      { label: "registered members in under three weeks" },
+      { label: "registered users in under three weeks" },
       { label: "API requests in 24 hours (peak)" },
       { label: "countries with active users" },
       { label: "live video calls" },
@@ -96,7 +96,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         challenge:
           "Running a near-zero-latency platform that handles secure random video connections at global scale, alone, while it grows by thousands of users.",
         achievements: [
-          "Grew from about 800 to more than 230,000 registered members in about seven weeks, with over 880,000 live video connections in more than 200 countries.",
+          "Grew from about 800 to more than 230,000 registered users in about seven weeks, with over 880,000 live video connections in more than 200 countries.",
           "Run the Supabase backend (PostgreSQL, Auth, Realtime, Edge Functions) at up to 7.2 million API requests per day.",
           "Built AI moderation of live video streams that runs directly in the browser and reacts in under one second.",
           "Set up Linux servers on Hetzner (TURN/Coturn) for WebRTC, then moved to Cloudflare Realtime TURN to cut costs.",
@@ -156,7 +156,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       projects: "Zu den Projekten",
     },
     stats: [
-      { label: "registrierte Mitglieder in unter drei Wochen" },
+      { label: "registrierte Nutzer in unter drei Wochen" },
       { label: "API-Anfragen in 24 Stunden (Spitze)" },
       { label: "Länder mit aktiven Nutzern" },
       { label: "Live-Videoanrufe" },
@@ -170,7 +170,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         challenge:
           "Eine nahezu latenzfreie Plattform für sichere, zufällige Videoverbindungen weltweit allein betreiben – während sie um Tausende Nutzer wächst.",
         achievements: [
-          "Von rund 800 auf über 230.000 registrierte Mitglieder in rund sieben Wochen, mit über 880.000 Live-Videoverbindungen in über 200 Ländern.",
+          "Von rund 800 auf über 230.000 registrierte Nutzer in rund sieben Wochen, mit über 880.000 Live-Videoverbindungen in über 200 Ländern.",
           "Betrieb des Supabase-Backends (PostgreSQL, Auth, Realtime, Edge Functions) mit bis zu 7,2 Mio. API-Anfragen pro Tag.",
           "KI-Moderation von Live-Videostreams direkt im Browser mit einer Reaktionszeit unter einer Sekunde.",
           "Linux-Server auf Hetzner (TURN/Coturn) für WebRTC eingerichtet, danach Umstieg auf Cloudflare Realtime TURN zur Kostensenkung.",
@@ -230,7 +230,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       projects: "Voir les projets",
     },
     stats: [
-      { label: "membres inscrits en moins de trois semaines" },
+      { label: "utilisateurs inscrits en moins de trois semaines" },
       { label: "requêtes API en 24 heures (pic)" },
       { label: "pays avec des utilisateurs actifs" },
       { label: "appels vidéo en direct" },
@@ -244,7 +244,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         challenge:
           "Faire tourner seul une plateforme à latence quasi nulle pour des connexions vidéo aléatoires et sécurisées à l’échelle mondiale, pendant qu’elle gagne des milliers d’utilisateurs.",
         achievements: [
-          "D’environ 800 à plus de 230 000 membres inscrits en sept semaines environ, avec plus de 880 000 mises en relation vidéo en direct dans plus de 200 pays.",
+          "D’environ 800 à plus de 230 000 utilisateurs inscrits en sept semaines environ, avec plus de 880 000 mises en relation vidéo en direct dans plus de 200 pays.",
           "Backend Supabase (PostgreSQL, Auth, Realtime, Edge Functions) jusqu’à 7,2 millions de requêtes API par jour.",
           "Modération IA des flux vidéo en direct, directement dans le navigateur, en moins d’une seconde.",
           "Serveurs Linux sur Hetzner (TURN/Coturn) pour WebRTC, puis passage à Cloudflare Realtime TURN pour réduire les coûts.",
@@ -304,7 +304,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       projects: "Ver los proyectos",
     },
     stats: [
-      { label: "miembros registrados en menos de tres semanas" },
+      { label: "usuarios registrados en menos de tres semanas" },
       { label: "peticiones API en 24 horas (pico)" },
       { label: "países con usuarios activos" },
       { label: "videollamadas en directo" },
@@ -318,7 +318,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         challenge:
           "Operar en solitario una plataforma de latencia casi nula para videollamadas aleatorias y seguras a escala mundial, mientras crece en miles de usuarios.",
         achievements: [
-          "De unos 800 a más de 230.000 miembros registrados en unas siete semanas, con más de 880.000 videoconexiones en directo en más de 200 países.",
+          "De unos 800 a más de 230.000 usuarios registrados en unas siete semanas, con más de 880.000 videoconexiones en directo en más de 200 países.",
           "Backend en Supabase (PostgreSQL, Auth, Realtime, Edge Functions) con hasta 7,2 millones de peticiones API al día.",
           "Moderación por IA de vídeo en directo, en el propio navegador, en menos de un segundo.",
           "Servidores Linux en Hetzner (TURN/Coturn) para WebRTC y migración a Cloudflare Realtime TURN para reducir costes.",
@@ -378,7 +378,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       projects: "Ver os projetos",
     },
     stats: [
-      { label: "membros registados em menos de três semanas" },
+      { label: "utilizadores registados em menos de três semanas" },
       { label: "pedidos API em 24 horas (pico)" },
       { label: "países com utilizadores ativos" },
       { label: "videochamadas em direto" },
@@ -392,7 +392,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         challenge:
           "Operar sozinho uma plataforma de latência quase nula para videochamadas aleatórias e seguras à escala global, enquanto cresce milhares de utilizadores.",
         achievements: [
-          "De cerca de 800 para mais de 230.000 membros registados em cerca de sete semanas, com mais de 880.000 videoligações em direto em mais de 200 países.",
+          "De cerca de 800 para mais de 230.000 utilizadores registados em cerca de sete semanas, com mais de 880.000 videoligações em direto em mais de 200 países.",
           "Backend Supabase (PostgreSQL, Auth, Realtime, Edge Functions) com até 7,2 milhões de pedidos API por dia.",
           "Moderação por IA de vídeo ao vivo, diretamente no navegador, em menos de um segundo.",
           "Servidores Linux na Hetzner (TURN/Coturn) para WebRTC e migração para Cloudflare Realtime TURN para reduzir custos.",
@@ -452,7 +452,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
       projects: "Vedi i progetti",
     },
     stats: [
-      { label: "membri registrati in meno di tre settimane" },
+      { label: "utenti registrati in meno di tre settimane" },
       { label: "richieste API in 24 ore (picco)" },
       { label: "paesi con utenti attivi" },
       { label: "videochiamate dal vivo" },
@@ -466,7 +466,7 @@ export const PORTFOLIO_COPY: Record<Lang, PortfolioCopy> = {
         challenge:
           "Gestire da solo una piattaforma a latenza quasi zero per videochiamate casuali e sicure su scala globale, mentre cresce di migliaia di utenti.",
         achievements: [
-          "Da circa 800 a oltre 230.000 membri registrati in circa sette settimane, con oltre 880.000 videoconnessioni dal vivo in più di 200 paesi.",
+          "Da circa 800 a oltre 230.000 utenti registrati in circa sette settimane, con oltre 880.000 videoconnessioni dal vivo in più di 200 paesi.",
           "Backend Supabase (PostgreSQL, Auth, Realtime, Edge Functions) con fino a 7,2 milioni di richieste API al giorno.",
           "Moderazione IA dei video live direttamente nel browser, in meno di un secondo.",
           "Server Linux su Hetzner (TURN/Coturn) per WebRTC, poi passaggio a Cloudflare Realtime TURN per ridurre i costi.",

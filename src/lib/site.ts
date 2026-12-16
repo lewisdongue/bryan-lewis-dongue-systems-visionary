@@ -44,9 +44,9 @@ export const STATS = {
   accounts: 230623,
   matches: 886305,
   countries: 215,
-  /** Average new accounts per day, last 7 full days (Dec 9–15 2026: 6,440) — shown rounded down */
-  signups24h: 6000,
-  /** New members per day (full days only) */
+  /** Average new accounts per day since the Nov 25 2026 jump (Nov 25 – Dec 15: 170,662 in 21 days = 8,127) — shown rounded down */
+  signups24h: 8000,
+  /** New users per day (full days only) */
   growth: [
     { date: "2026-10-31", users: 2191 }, { date: "2026-11-01", users: 2193 },
     { date: "2026-11-02", users: 2193 }, { date: "2026-11-03", users: 1788 }, { date: "2026-11-04", users: 4601 },
@@ -82,7 +82,7 @@ export type SiteCopy = {
   hero: {
     eyebrow: string;
     title: string;
-    lead: (members: string, countries: string) => string;
+    lead: (users: string, countries: string) => string;
     open: string;
     cv: string;
     email: string;
@@ -91,7 +91,7 @@ export type SiteCopy = {
   live: {
     title: string;
     asOf: (date: string, lang: SiteLang) => string;
-    members: string;
+    users: string;
     matches: string;
     countries: string;
     signups24h: string;
@@ -122,7 +122,7 @@ const en: SiteCopy = {
     eyebrow: "Software developer · Founder of Caakus · Worms, Germany",
     title: "I build software that people actually use.",
     lead: (m, c) =>
-      `I'm Bryan Lewis Dongue Ndiffo, 23, a computer science student at Hochschule Worms. I designed, coded and run Caakus on my own: an AI video chat platform with ${m} members in ${c} countries, grown without a single paid ad.`,
+      `I'm Bryan Lewis Dongue Ndiffo, 23, a computer science student at Hochschule Worms. I designed, coded and run Caakus on my own: an AI video chat platform with ${m} users in ${c} countries, grown without a single paid ad.`,
     open: "Open to a Werkstudent role in software development · Rhine-Main / Rhine-Neckar · remote",
     cv: "Download CV",
     email: "Email me",
@@ -131,13 +131,13 @@ const en: SiteCopy = {
   live: {
     title: "Caakus in numbers",
     asOf: (d, l) => `as of ${new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d))}`,
-    members: "members",
+    users: "users",
     matches: "video matches",
     countries: "countries and territories",
-    signups24h: "new accounts per day on average (last 7 days)",
+    signups24h: "new accounts per day on average (since 25 Nov)",
   },
   growth: {
-    title: "New members per day",
+    title: "New users per day",
     lead: "31 Oct – 15 Dec 2026, from the production database. No ads: people find Caakus on Google.",
     caption: "Daily sign-ups",
   },
@@ -180,7 +180,7 @@ const en: SiteCopy = {
     {
       name: "Caakus",
       role: "My company · founder and sole developer",
-      summary: "AI live video chat with translated subtitles and on-device moderation. 230,000+ members, first paying customers in October 2026.",
+      summary: "AI live video chat with translated subtitles and on-device moderation. 230,000+ users, first paying customers in October 2026.",
       points: ["Real-time video at scale", "On-device AI", "Payments and subscriptions"],
       stack: STACK_CAAKUS,
       link: { label: "Open Caakus", href: LINKS.caakus },
@@ -251,7 +251,7 @@ const de: SiteCopy = {
     eyebrow: "Softwareentwickler · Gründer von Caakus · Worms",
     title: "Ich baue Software, die Menschen wirklich nutzen.",
     lead: (m, c) =>
-      `Ich bin Bryan Lewis Dongue Ndiffo, 23, und studiere Informatik an der Hochschule Worms. Caakus habe ich allein konzipiert, programmiert und betreibe es: eine KI-Videochat-Plattform mit ${m} Mitgliedern in ${c} Ländern, gewachsen ohne einen einzigen bezahlten Werbeeuro.`,
+      `Ich bin Bryan Lewis Dongue Ndiffo, 23, und studiere Informatik an der Hochschule Worms. Caakus habe ich allein konzipiert, programmiert und betreibe es: eine KI-Videochat-Plattform mit ${m} Nutzern in ${c} Ländern, gewachsen ohne einen einzigen bezahlten Werbeeuro.`,
     open: "Offen für eine Werkstudentenstelle in der Softwareentwicklung · Rhein-Main / Rhein-Neckar · remote",
     cv: "Lebenslauf (PDF)",
     email: "E-Mail schreiben",
@@ -260,13 +260,13 @@ const de: SiteCopy = {
   live: {
     title: "Caakus in Zahlen",
     asOf: (d, l) => `Stand: ${new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d))}`,
-    members: "Mitglieder",
+    users: "Nutzer",
     matches: "Video-Matches",
     countries: "Länder und Gebiete",
-    signups24h: "neue Konten pro Tag im Schnitt (letzte 7 Tage)",
+    signups24h: "neue Konten pro Tag im Schnitt (seit 25.11.)",
   },
   growth: {
-    title: "Neue Mitglieder pro Tag",
+    title: "Neue Nutzer pro Tag",
     lead: "31.10. – 15.12.2026, aus der Produktionsdatenbank. Keine Werbung: Menschen finden Caakus über Google.",
     caption: "Registrierungen pro Tag",
   },
@@ -309,7 +309,7 @@ const de: SiteCopy = {
     {
       name: "Caakus",
       role: "Mein Unternehmen · Gründer und einziger Entwickler",
-      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 230.000 Mitglieder, erste zahlende Kunden seit Oktober 2026.",
+      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 230.000 Nutzer, erste zahlende Kunden seit Oktober 2026.",
       points: ["Echtzeit-Video im großen Maßstab", "KI auf dem Gerät", "Zahlungen und Abos"],
       stack: STACK_CAAKUS,
       link: { label: "Caakus öffnen", href: LINKS.caakus },
@@ -376,7 +376,7 @@ const fr: SiteCopy = {
     eyebrow: "Développeur · Fondateur de Caakus · Worms, Allemagne",
     title: "Je construis des logiciels que les gens utilisent vraiment.",
     lead: (m, c) =>
-      `Je suis Bryan Lewis Dongue Ndiffo, 23 ans, étudiant en informatique à la Hochschule Worms. J'ai conçu, codé et je fais tourner Caakus seul : une plateforme de chat vidéo avec IA qui compte ${m} membres dans ${c} pays, sans un seul euro de publicité.`,
+      `Je suis Bryan Lewis Dongue Ndiffo, 23 ans, étudiant en informatique à la Hochschule Worms. J'ai conçu, codé et je fais tourner Caakus seul : une plateforme de chat vidéo avec IA qui compte ${m} utilisateurs dans ${c} pays, sans un seul euro de publicité.`,
     open: "Ouvert à un poste de Werkstudent en développement logiciel · Rhin-Main / Rhin-Neckar · à distance",
     cv: "Télécharger mon CV",
     email: "M'écrire",
@@ -385,13 +385,13 @@ const fr: SiteCopy = {
   live: {
     title: "Caakus en chiffres",
     asOf: (d, l) => `au ${new Intl.DateTimeFormat(l === "de" ? "de-DE" : l === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d))}`,
-    members: "membres",
+    users: "utilisateurs",
     matches: "rencontres vidéo",
     countries: "pays et territoires",
-    signups24h: "comptes créés par jour en moyenne (7 derniers jours)",
+    signups24h: "comptes créés par jour en moyenne (depuis le 25/11)",
   },
   growth: {
-    title: "Nouveaux membres par jour",
+    title: "Nouveaux utilisateurs par jour",
     lead: "Du 31/10 au 15/12/2026, depuis la base de production. Aucune publicité : les gens trouvent Caakus sur Google.",
     caption: "Inscriptions par jour",
   },
@@ -434,7 +434,7 @@ const fr: SiteCopy = {
     {
       name: "Caakus",
       role: "Mon entreprise · fondateur et seul développeur",
-      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 230 000 membres, premiers clients payants depuis octobre 2026.",
+      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 230 000 utilisateurs, premiers clients payants depuis octobre 2026.",
       points: ["Vidéo temps réel à grande échelle", "IA sur l'appareil", "Paiements et abonnements"],
       stack: STACK_CAAKUS,
       link: { label: "Ouvrir Caakus", href: LINKS.caakus },
