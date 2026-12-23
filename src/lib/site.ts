@@ -180,7 +180,7 @@ const en: SiteCopy = {
     {
       name: "Caakus",
       role: "My company · founder and sole developer",
-      summary: "AI live video chat with translated subtitles and on-device moderation. 230,000+ users, first paying customers in October 2026.",
+      summary: "AI live video chat with translated subtitles and on-device moderation. 250,000+ users, first paying customers in October 2026.",
       points: ["Real-time video at scale", "On-device AI", "Payments and subscriptions"],
       stack: STACK_CAAKUS,
       link: { label: "Open Caakus", href: LINKS.caakus },
@@ -309,7 +309,7 @@ const de: SiteCopy = {
     {
       name: "Caakus",
       role: "Mein Unternehmen · Gründer und einziger Entwickler",
-      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 230.000 Nutzer, erste zahlende Kunden seit Oktober 2026.",
+      summary: "KI-Videochat mit übersetzten Live-Untertiteln und Moderation auf dem Gerät. Über 250.000 Nutzer, erste zahlende Kunden seit Oktober 2026.",
       points: ["Echtzeit-Video im großen Maßstab", "KI auf dem Gerät", "Zahlungen und Abos"],
       stack: STACK_CAAKUS,
       link: { label: "Caakus öffnen", href: LINKS.caakus },
@@ -434,7 +434,7 @@ const fr: SiteCopy = {
     {
       name: "Caakus",
       role: "Mon entreprise · fondateur et seul développeur",
-      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 230 000 utilisateurs, premiers clients payants depuis octobre 2026.",
+      summary: "Chat vidéo avec IA, sous-titres traduits en direct et modération sur l'appareil. Plus de 250 000 utilisateurs, premiers clients payants depuis octobre 2026.",
       points: ["Vidéo temps réel à grande échelle", "IA sur l'appareil", "Paiements et abonnements"],
       stack: STACK_CAAKUS,
       link: { label: "Ouvrir Caakus", href: LINKS.caakus },
