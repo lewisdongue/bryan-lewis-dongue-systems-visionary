@@ -141,9 +141,9 @@ export function Buttons({ t }: { t: SiteCopy }) {
 }
 
 export function LiveStats({ t, lang, stats }: { t: SiteCopy; lang: SiteLang; stats: CaakusStats; live?: boolean }) {
-  const items = [
+  const items: { v: number; l: string; text?: string }[] = [
     { v: stats.accounts, l: t.live.users },
-    { v: stats.matches, l: t.live.matches },
+    { v: stats.matches, l: t.live.matches, text: stats.matches >= 1000000 ? `${Math.floor(stats.matches / 1000000)}M+` : undefined },
     { v: stats.countries, l: t.live.countries },
     { v: stats.signups24h, l: t.live.signups24h },
   ];
@@ -160,7 +160,7 @@ export function LiveStats({ t, lang, stats }: { t: SiteCopy; lang: SiteLang; sta
         {items.map((it) => (
           <div key={it.l} className="s-sunk rounded-[20px] px-4 py-4">
             <p className="text-[30px] font-extrabold leading-none sm:text-[36px]">
-              <Count value={it.v} lang={lang} />
+              {it.text ?? <Count value={it.v} lang={lang} />}
             </p>
             <p className="mt-2 text-[12.5px] leading-snug text-[var(--s-muted)]">{it.l}</p>
           </div>
@@ -215,6 +215,11 @@ const PRESS: { outlet: string; title: string; href: string; stat?: string; img?:
   { outlet: "Globeverge", title: "Cameroonian Student Builds Video Chat Platform With More Than 54,000 Sign-ups", href: "https://globeverge.com/world/cameroonian-student-builds-video-chat-platform-with-more-than-54-000-s-55ip44" },
   { outlet: "Afritechub", title: "Traduction en temps réel grâce à l'IA : faire tomber la barrière de la langue", href: "https://afritechub.com/articles/traduction-en-temps-reel-grace-a-l-ia-faire-tomber-la-barriere-de-la-langue-xrfy8" },
   { outlet: "Impact Media · LinkedIn", title: "23-year-old Cameroonian builds a video chat platform that translates conversations in real time, reaching over 54,000 users in under a month", stat: "6,800+ reactions · 214 comments · 272 reposts", img: pressImpact, href: "https://lnkd.in/p/e5f4cGEq" },
+  { outlet: "Charge Africa", title: "A Cameroonian student’s Caakus says it passed 100,000 members with live-translated video calls", href: "https://charge.africa/caakus-video-chat-translation-cameroon/" },
+  { outlet: "MMI News · Instagram", title: "A video chat platform built by 23-year-old Cameroonian student Bryan Lewis Dongue Ndiffo grew to more than 54,000 accounts", href: "https://www.instagram.com/p/DgYG7IjHBpB/" },
+  { outlet: "Next Africa Magazine · Facebook", title: "At 17, he left Cameroon and moved to Germany alone. Years later, he built a technology platform", href: "https://www.facebook.com/thenextafrica/posts/at-17-he-left-cameroon-and-moved-to-germany-alone-years-later-he-built-a-technol/1143849871752894/" },
+  { outlet: "Fabafriq Magazine", title: "Bryan Lewis Dongue Ndiffo and Caakus AI video chat", href: "https://www.facebook.com/FabafriqMagazine/posts/what-happens-when-a-video-call-can-connect-two-strangers-from-different-parts-of/1594794702674285/" },
+  { outlet: "Tech Lead Global · Instagram", title: "A 23-year-old Cameroonian is showing us what happens when technical skills meet ambition", href: "https://www.instagram.com/p/DhRCuo7BUUT/" },
 ];
 const PRESS_TITLE: Record<string, string> = { en: "In the press", de: "In der Presse", fr: "Dans la presse" };
 const PRESS_READ: Record<string, string> = { en: "Read", de: "Lesen", fr: "Lire" };

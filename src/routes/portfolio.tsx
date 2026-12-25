@@ -23,7 +23,7 @@ const PORTFOLIO_SCHEMA = {
   "@type": "CollectionPage",
   name: "Engineering Portfolio — Bryan Lewis Dongue Ndiffo",
   description:
-    "Engineering portfolio of Bryan Lewis Dongue Ndiffo: Caakus AI video chat platform (250,000+ users, 880,000+ video matches), HappyClash client platform and Dadadu mobile app.",
+    "Engineering portfolio of Bryan Lewis Dongue Ndiffo: Caakus AI video chat platform (250,000+ users, 1 million+ video matches), HappyClash client platform and Dadadu mobile app.",
   url: "https://www.lewisdongue.com/portfolio",
   about: { "@type": "Person", name: "Bryan Lewis Dongue Ndiffo", url: "https://www.lewisdongue.com/" },
   hasPart: [

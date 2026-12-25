@@ -43,7 +43,7 @@ export const LINKS = {
 export const STATS = {
   asOf: "2026-12-25",
   accounts: 255600,
-  matches: 886305,
+  matches: 1000000,
   countries: 215,
   /** Average new accounts per day since the Nov 25 2026 jump (Nov 25 – Dec 15: 170,662 in 21 days = 8,127) — shown rounded down */
   signups24h: 8000,
