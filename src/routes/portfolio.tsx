@@ -53,6 +53,14 @@ const PORTFOLIO_SCHEMA = {
         "A social networking mobile app based on 20-second vertical videos and affinity matchmaking.",
       author: { "@type": "Person", name: "Bryan Lewis Dongue Ndiffo" },
     },
+    {
+      "@type": "WebApplication",
+      name: "Bipbbip",
+      url: "https://www.bipbbip.com",
+      applicationCategory: "SocialNetworkingApplication",
+      description: "Proximity crush app: send a secret crush to someone nearby; if it is mutual, both phones ring.",
+      author: { "@type": "Person", name: "Bryan Lewis Dongue Ndiffo" },
+    },
   ],
 };
 

@@ -32,6 +32,7 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/bryan-lewis-dongue-46b15121b",
   caakus: "https://caakus.com",
   happyclash: "https://happyclash.com",
+  bipbbip: "https://www.bipbbip.com",
   happyclashSource: "https://github.com/lewisdongue/happyclash-platform",
 };
 
@@ -114,6 +115,7 @@ export type SiteCopy = {
 
 const STACK_CAAKUS = ["TypeScript", "React", "TanStack Start", "Supabase", "PostgreSQL", "WebRTC", "ONNX Runtime Web", "transformers.js", "Cloudflare", "Vercel", "PayPal API"];
 const STACK_HC = ["React 19", "TypeScript", "Tailwind 4", "Supabase", "PostgreSQL + RLS", "Edge Functions", "WebRTC SFU", "three.js", "PWA"];
+const STACK_BB = ["React 18", "TypeScript", "Supabase", "PostgreSQL + RLS", "Realtime", "Web Push", "MapLibre", "Mobile Money", "PWA"];
 const STACK_DADADU = ["Flutter", "Dart", "Firebase", "Supabase", "OpenAI API", "Vector DB", "Cloudflare CDN"];
 
 const en: SiteCopy = {
@@ -175,7 +177,7 @@ const en: SiteCopy = {
       { name: "Trust engine", text: "Harassment, scam and personal-data detection in 8 languages." },
     ],
   },
-  work: { title: "Selected work", lead: "Three products, each designed, built and shipped by me.", more: "See the full portfolio" },
+  work: { title: "Selected work", lead: "Four products, each designed, built and shipped by me.", more: "See the full portfolio" },
   projects: [
     {
       name: "Caakus",
@@ -200,6 +202,14 @@ const en: SiteCopy = {
       summary: "A social app of 20-second vertical videos with AI matchmaking for love, business and entertainment. On the App Store and Google Play for a year, 500 active users.",
       points: ["One Flutter codebase for both stores", "AI matchmaking with embeddings", "Low-cost video with Wasabi and Cloudflare CDN"],
       stack: STACK_DADADU,
+    },
+    {
+      name: "Bipbbip",
+      role: "My app · installable web app (PWA)",
+      summary: "A proximity crush app: send a secret crush to someone near you, and if it is mutual, both phones ring. Live radar up to 10 km, map, real-time chat and Mobile Money top-ups.",
+      points: ["Proximity matching in PostgreSQL", "Push notifications and real-time chat", "Credits paid with Mobile Money"],
+      stack: STACK_BB,
+      link: { label: "Open Bipbbip", href: LINKS.bipbbip },
     },
   ],
   skills: {
@@ -304,7 +314,7 @@ const de: SiteCopy = {
       { name: "Trust Engine", text: "Erkennt Belästigung, Betrug und persönliche Daten in 8 Sprachen." },
     ],
   },
-  work: { title: "Ausgewählte Projekte", lead: "Drei Produkte, jeweils von mir konzipiert, gebaut und ausgeliefert.", more: "Zum vollständigen Portfolio" },
+  work: { title: "Ausgewählte Projekte", lead: "Vier Produkte, jeweils von mir konzipiert, gebaut und ausgeliefert.", more: "Zum vollständigen Portfolio" },
   projects: [
     {
       name: "Caakus",
@@ -329,6 +339,14 @@ const de: SiteCopy = {
       summary: "Soziale App mit 20-Sekunden-Videos und KI-Matchmaking für Liebe, Business und Unterhaltung. Ein Jahr im App Store und bei Google Play, 500 aktive Nutzer.",
       points: ["Eine Flutter-Codebasis für beide Stores", "KI-Matchmaking mit Embeddings", "Günstiges Video-Hosting mit Wasabi und Cloudflare CDN"],
       stack: STACK_DADADU,
+    },
+    {
+      name: "Bipbbip",
+      role: "Meine App · installierbare Web-App (PWA)",
+      summary: "Eine Crush-App für die Nähe: Man schickt jemandem in der Nähe heimlich einen Crush, und wenn er gegenseitig ist, klingeln beide Handys. Live-Radar bis 10 km, Karte, Echtzeit-Chat und Aufladen per Mobile Money.",
+      points: ["Umkreissuche in PostgreSQL", "Push-Benachrichtigungen und Echtzeit-Chat", "Credits per Mobile Money"],
+      stack: STACK_BB,
+      link: { label: "Bipbbip öffnen", href: LINKS.bipbbip },
     },
   ],
   skills: {
@@ -429,7 +447,7 @@ const fr: SiteCopy = {
       { name: "Trust engine", text: "Détecte harcèlement, arnaques et données personnelles en 8 langues." },
     ],
   },
-  work: { title: "Projets choisis", lead: "Trois produits, chacun conçu, construit et livré par moi.", more: "Voir le portfolio complet" },
+  work: { title: "Projets choisis", lead: "Quatre produits, chacun conçu, construit et livré par moi.", more: "Voir le portfolio complet" },
   projects: [
     {
       name: "Caakus",
@@ -454,6 +472,14 @@ const fr: SiteCopy = {
       summary: "Application sociale de vidéos verticales de 20 secondes avec mise en relation par IA pour l'amour, les affaires et le divertissement. Un an sur l'App Store et Google Play, 500 utilisateurs actifs.",
       points: ["Une seule base Flutter pour les deux stores", "Mise en relation par IA avec embeddings", "Vidéo à bas coût avec Wasabi et Cloudflare CDN"],
       stack: STACK_DADADU,
+    },
+    {
+      name: "Bipbbip",
+      role: "Mon application · web app installable (PWA)",
+      summary: "Une appli de crush de proximité : on envoie un crush secret à quelqu'un près de soi, et si c'est réciproque, les deux téléphones sonnent. Radar en direct jusqu'à 10 km, carte, chat en temps réel et recharge par Mobile Money.",
+      points: ["Recherche de proximité dans PostgreSQL", "Notifications push et chat en temps réel", "Crédits payés par Mobile Money"],
+      stack: STACK_BB,
+      link: { label: "Ouvrir Bipbbip", href: LINKS.bipbbip },
     },
   ],
   skills: {

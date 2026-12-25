@@ -5,8 +5,9 @@ import { LINKS, SITE_COPY, SITE_LANGS, STATS, detectSiteLang, type SiteCopy, typ
 import caakusLogo from "@/assets/caakus-logo.jpg";
 import happyclashLogo from "@/assets/happyclash-logo.webp";
 import dadaduLogo from "@/assets/dadadu-logo.jpg";
+import bipbbipLogo from "@/assets/bipbbip-logo.webp";
 
-const LOGOS: Record<string, string> = { Caakus: caakusLogo, HappyClash: happyclashLogo, Dadadu: dadaduLogo };
+const LOGOS: Record<string, string> = { Caakus: caakusLogo, HappyClash: happyclashLogo, Dadadu: dadaduLogo, Bipbbip: bipbbipLogo };
 import proofUsers from "@/assets/proof/caakus-supabase-users-dec25.webp";
 import proofGa from "@/assets/proof/caakus-analytics-dec25.webp";
 import proofRealtime from "@/assets/proof/caakus-analytics-realtime-dec8.webp";
@@ -299,7 +300,7 @@ export function CaakusCase({ t }: { t: SiteCopy }) {
 
 export function Projects({ t, detailed = false }: { t: SiteCopy; detailed?: boolean }) {
   return (
-    <div className={`grid gap-5 ${detailed ? "" : "lg:grid-cols-3"}`}>
+    <div className={`grid gap-5 ${detailed ? "" : "md:grid-cols-2"}`}>
       {t.projects.map((p) => (
         <article key={p.name} className="s-raise flex flex-col rounded-[28px] p-6 sm:p-7">
           <div className="flex items-center gap-4">
