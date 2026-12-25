@@ -40,8 +40,8 @@ export const LINKS = {
  * update these values and `asOf` once a week.
  */
 export const STATS = {
-  asOf: "2026-12-16",
-  accounts: 230623,
+  asOf: "2026-12-25",
+  accounts: 255600,
   matches: 886305,
   countries: 215,
   /** Average new accounts per day since the Nov 25 2026 jump (Nov 25 – Dec 15: 170,662 in 21 days = 8,127) — shown rounded down */
@@ -146,11 +146,11 @@ const en: SiteCopy = {
     title: "Proof, not promises",
     lead: "Unedited screenshots from the tools I run Caakus with. Names and emails are blurred.",
     captions: [
-      "Supabase, 16 Dec 2026: 230,300 users, a new sign-up every few seconds",
-      "Google Analytics, 2026 to 16 Dec: 395,000 active users, 445,000 sessions, 1.7 million page views",
+      "Supabase, 25 Dec 2026: 255,600 users, a new sign-up every few seconds",
+      "Google Analytics, 2026 to 25 Dec: 444,000 active users, 503,000 sessions, 1.9 million page views",
       "Google Analytics real time: 1,504 active users in 30 minutes, at a busy hour",
       "Supabase, 1–8 Dec 2026: 24,097,942 requests in 7 days, 98.7% success rate",
-      "Google Search Console, last 3 months to 16 Dec 2026: 564,000 clicks, 3.25 million impressions, 17.3% click-through rate, average position 7.7",
+      "Google Search Console, last 3 months to 25 Dec 2026: 640,000 clicks, 3.69 million impressions, 17.3% click-through rate, average position 8.6",
       "Cloudflare, 16 Nov to 16 Dec 2026: 507,770 unique visitors and 132.7 million requests in 30 days",
     ],
   },
@@ -275,11 +275,11 @@ const de: SiteCopy = {
     title: "Belege statt Versprechen",
     lead: "Unbearbeitete Screenshots aus den Tools, mit denen ich Caakus betreibe. Namen und E-Mails sind unkenntlich gemacht.",
     captions: [
-      "Supabase, 16.12.2026: 230.300 Nutzer, alle paar Sekunden eine neue Registrierung",
-      "Google Analytics, 2026 bis 16.12.: 395.000 aktive Nutzer, 445.000 Sitzungen, 1,7 Mio. Seitenaufrufe",
+      "Supabase, 25.12.2026: 255.600 Nutzer, alle paar Sekunden eine neue Registrierung",
+      "Google Analytics, 2026 bis 25.12.: 444.000 aktive Nutzer, 503.000 Sitzungen, 1,9 Mio. Seitenaufrufe",
       "Google Analytics in Echtzeit: 1.504 aktive Nutzer in 30 Minuten, zur Stoßzeit",
       "Supabase, 1.–8.12.2026: 24.097.942 Anfragen in 7 Tagen, 98,7 % Erfolgsquote",
-      "Google Search Console, letzte 3 Monate bis 16.12.2026: 564.000 Klicks, 3,25 Mio. Impressionen, 17,3 % Klickrate, durchschnittliche Position 7,7",
+      "Google Search Console, letzte 3 Monate bis 25.12.2026: 640.000 Klicks, 3,69 Mio. Impressionen, 17,3 % Klickrate, durchschnittliche Position 8,6",
       "Cloudflare, 16.11. bis 16.12.2026: 507.770 einzelne Besucher und 132,7 Mio. Anfragen in 30 Tagen",
     ],
   },
@@ -400,11 +400,11 @@ const fr: SiteCopy = {
     title: "Des preuves, pas des promesses",
     lead: "Captures d'écran non retouchées des outils avec lesquels je fais tourner Caakus. Noms et emails floutés.",
     captions: [
-      "Supabase, 16/12/2026 : 230 300 utilisateurs, une inscription toutes les quelques secondes",
-      "Google Analytics, 2026 jusqu'au 16/12 : 395 000 utilisateurs actifs, 445 000 sessions, 1,7 million de pages vues",
+      "Supabase, 25/12/2026 : 255 600 utilisateurs, une inscription toutes les quelques secondes",
+      "Google Analytics, 2026 jusqu'au 25/12 : 444 000 utilisateurs actifs, 503 000 sessions, 1,9 million de pages vues",
       "Google Analytics en temps réel : 1 504 utilisateurs actifs en 30 minutes, à une heure de pointe",
       "Supabase, 1–8/12/2026 : 24 097 942 requêtes en 7 jours, 98,7 % de réussite",
-      "Google Search Console, 3 derniers mois jusqu'au 16/12/2026 : 564 000 clics, 3,25 millions d'impressions, 17,3 % de taux de clic, position moyenne 7,7",
+      "Google Search Console, 3 derniers mois jusqu'au 25/12/2026 : 640 000 clics, 3,69 millions d'impressions, 17,3 % de taux de clic, position moyenne 8,6",
       "Cloudflare, du 16/11 au 16/12/2026 : 507 770 visiteurs uniques et 132,7 millions de requêtes en 30 jours",
     ],
   },

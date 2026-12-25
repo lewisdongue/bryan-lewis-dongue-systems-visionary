@@ -7,11 +7,11 @@ import happyclashLogo from "@/assets/happyclash-logo.webp";
 import dadaduLogo from "@/assets/dadadu-logo.jpg";
 
 const LOGOS: Record<string, string> = { Caakus: caakusLogo, HappyClash: happyclashLogo, Dadadu: dadaduLogo };
-import proofUsers from "@/assets/proof/caakus-supabase-users-dec16.webp";
-import proofGa from "@/assets/proof/caakus-analytics-dec16.webp";
+import proofUsers from "@/assets/proof/caakus-supabase-users-dec25.webp";
+import proofGa from "@/assets/proof/caakus-analytics-dec25.webp";
 import proofRealtime from "@/assets/proof/caakus-analytics-realtime-dec8.webp";
 import proofRequests from "@/assets/proof/caakus-supabase-requests-dec8.webp";
-import proofGsc from "@/assets/proof/caakus-search-console-dec16.webp";
+import proofGsc from "@/assets/proof/caakus-search-console-dec25.webp";
 import proofCf from "@/assets/proof/caakus-cloudflare-dec16.webp";
 import pressImpact from "@/assets/proof/press-impact-media.webp";
 import pressMmiFb from "@/assets/proof/press-mmi-facebook.webp";
