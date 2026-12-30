@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DadaduRouteImport } from './routes/dadadu'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ApiPublicIntroVoiceRouteImport } from './routes/api/public/intro-voice'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DadaduRoute = DadaduRouteImport.update({
+  id: '/dadadu',
+  path: '/dadadu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -31,30 +37,34 @@ const ApiPublicIntroVoiceRoute = ApiPublicIntroVoiceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dadadu': typeof DadaduRoute
   '/portfolio': typeof PortfolioRoute
   '/api/public/intro-voice': typeof ApiPublicIntroVoiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dadadu': typeof DadaduRoute
   '/portfolio': typeof PortfolioRoute
   '/api/public/intro-voice': typeof ApiPublicIntroVoiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dadadu': typeof DadaduRoute
   '/portfolio': typeof PortfolioRoute
   '/api/public/intro-voice': typeof ApiPublicIntroVoiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/portfolio' | '/api/public/intro-voice'
+  fullPaths: '/' | '/dadadu' | '/portfolio' | '/api/public/intro-voice'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/portfolio' | '/api/public/intro-voice'
-  id: '__root__' | '/' | '/portfolio' | '/api/public/intro-voice'
+  to: '/' | '/dadadu' | '/portfolio' | '/api/public/intro-voice'
+  id: '__root__' | '/' | '/dadadu' | '/portfolio' | '/api/public/intro-voice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DadaduRoute: typeof DadaduRoute
   PortfolioRoute: typeof PortfolioRoute
   ApiPublicIntroVoiceRoute: typeof ApiPublicIntroVoiceRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dadadu': {
+      id: '/dadadu'
+      path: '/dadadu'
+      fullPath: '/dadadu'
+      preLoaderRoute: typeof DadaduRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DadaduRoute: DadaduRoute,
   PortfolioRoute: PortfolioRoute,
   ApiPublicIntroVoiceRoute: ApiPublicIntroVoiceRoute,
 }
