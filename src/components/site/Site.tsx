@@ -419,7 +419,7 @@ export function SiteFooter({ t }: { t: SiteCopy }) {
         © {new Date().getFullYear()} {t.footer}
       </p>
       <p className="mt-1 text-center text-[12.5px] text-[var(--s-faint)]">
-        <a href="/dadadu/index.html" className="inline-block px-3 py-2 opacity-60 hover:opacity-100">
+        <a href="/dadadu" className="inline-block px-3 py-2 opacity-60 hover:opacity-100">
           Dadadu University
         </a>
       </p>

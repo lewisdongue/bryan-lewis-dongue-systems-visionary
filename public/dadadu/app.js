@@ -15,7 +15,7 @@ const say = (t) => app.querySelectorAll('[data-msg]').forEach((m) => { m.textCon
 async function join(e) {
   e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true;
   try { set(await rpc('dadadu_join', { p_email: f.email.value, p_source: new URLSearchParams(location.search).get('utm_source') || document.referrer.split('/')[2] || 'direct' }));
-    if (wanted) { const w = wanted; wanted = null; await buy(w); } else location.href = 'student.html'; }
+    if (wanted) { const w = wanted; wanted = null; await buy(w); } else location.href = '/dadadu/student.html'; }
   catch (x) { say(x.message === 'bad_email' ? 'Check your email address, something is missing.' : x.message === 'slow_down' ? 'Too many tries from here. Wait an hour and start again.' : 'That did not go through. Try again.'); }
   b.disabled = false;
 }
@@ -34,5 +34,5 @@ function count() {
 draw(); q.addEventListener('change', draw);
 if (location.hash) document.querySelector(location.hash.replace(/[^#\w-]/g, ''))?.scrollIntoView();
 (async () => { const p = new URLSearchParams(location.search);
-  if (p.get('paid') && p.get('token')) { note('Checking your payment...'); try { await pay({ action: 'capture', order: p.get('token') }); location.replace('student.html'); return; } catch { note('The payment is not confirmed yet. Reload this page in a minute.'); } return; }
+  if (p.get('paid') && p.get('token')) { note('Checking your payment...'); try { await pay({ action: 'capture', order: p.get('token') }); location.replace('/dadadu/student.html'); return; } catch { note('The payment is not confirmed yet. Reload this page in a minute.'); } return; }
   if (!sessionStorage.getItem('dv')) { sessionStorage.setItem('dv', '1'); rpc('dadadu_track', { p_step: 'view' }).catch(() => {}); } })();

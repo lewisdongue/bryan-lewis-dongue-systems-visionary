@@ -5,9 +5,9 @@ let mem = null; const get = () => { try { return localStorage.getItem('dadadu') 
 (async () => {
 const $ = (i) => document.getElementById(i), T = ["The million-dollar idea", "Build the product alone", "Your first 1,000 users", "From 1,000 to 1 million", "Make money", "Media and credibility", "Raise money", "Recruit and lead"], INK = '#1B1230', MAR = '#FFB627';
 let me; const token = get();
-if (!token) { location.replace('index.html#free'); return; }
+if (!token) { location.replace('/dadadu#free'); return; }
 try { me = await rpc('dadadu_me', { p_token: token }); } catch { document.body.insertAdjacentHTML('beforeend', '<p style="padding:40px 20px;font-size:19px">The connection failed. Reload the page to try again.</p>'); return; }
-if (!me) { drop(); location.replace('index.html#free'); return; }
+if (!me) { drop(); location.replace('/dadadu#free'); return; }
 let cur = [1, 1];
 const of = (s) => me.chapters.filter((c) => c.s === s), full = (s) => of(s).every((c) => c.done), next = () => me.chapters.find((c) => c.open && !c.done);
 function home() {
@@ -19,25 +19,25 @@ function home() {
   $('fly').hidden = p < 1; $('up').hidden = !!me.plan;
   $('gono').textContent = nx ? 'Session ' + nx.s + ', chapter ' + nx.c : me.plan ? 'Well done' : 'Session 1 finished';
   $('got').textContent = nx ? nx.t : me.plan ? 'All sessions finished' : 'Open the seven other sessions';
-  $('go').onclick = () => nx ? watch(nx.s, nx.c) : me.plan ? watch(8, 6) : (location.href = 'index.html#price');
+  $('go').onclick = () => nx ? watch(nx.s, nx.c) : me.plan ? watch(8, 6) : (location.href = '/dadadu#price');
   $('list').replaceChildren(...T.map((t, k) => { const s = k + 1, li = document.createElement('li'), b = document.createElement('button'), o = of(s)[0].open, f = full(s);
     b.className = 's D'; b.setAttribute('aria-current', !!nx && nx.s === s);
     b.innerHTML = '<span class="n"></span><span></span><small></small>'; const [a, m, z] = b.children;
     a.textContent = f ? '\u2713' : s; if (f) { a.style.background = '#4A1D96'; a.style.color = '#fff'; } else if (nx && nx.s === s) a.style.background = MAR;
     m.textContent = t; z.textContent = f ? 'Finished' : !o ? 'Enroll' : s === 1 ? '30 min' : '3 hours';
-    b.onclick = () => o ? watch(s, (of(s).find((c) => !c.done) || of(s)[0]).c) : (location.href = 'index.html#price'); li.append(b); return li; }));
+    b.onclick = () => o ? watch(s, (of(s).find((c) => !c.done) || of(s)[0]).c) : (location.href = '/dadadu#price'); li.append(b); return li; }));
 }
 function watch(s, c) {
   cur = [s, c]; $('home').hidden = true; $('watch').hidden = false; scrollTo(0, 0);
   const L = of(s), ch = L.find((x) => x.c === c), v = $('vid'); v.replaceChildren();
   if (ch.video) { const e = document.createElement('video'); e.src = ch.video; e.controls = true; e.playsInline = true; e.onended = () => fin(); v.append(e); }
-  else v.innerHTML = '<img class="ken" src="img/wide.jpg" alt="Lewis Dongue"><p>This video is coming soon</p>';
+  else v.innerHTML = '<img class="ken" src="/dadadu/img/wide.jpg" alt="Lewis Dongue"><p>This video is coming soon</p>';
   $('bar').replaceChildren(...L.map((x) => { const i = document.createElement('i'); if (x.done) i.className = 'on'; return i; }));
   $('wno').textContent = 'Session ' + s + ', chapter ' + c + ' of ' + L.length; $('wt').textContent = ch.t;
   $('fin').textContent = ch.done ? (c < L.length ? 'Next chapter' : 'Back to my nest') : 'Finish chapter ' + c; $('fin').onclick = fin;
   $('chs').replaceChildren(...L.map((x) => { const b = document.createElement('button'); b.className = 'c'; b.setAttribute('aria-current', x.c === c); b.innerHTML = '<span></span><span></span>'; b.children[0].textContent = x.done ? '\u2713' : x.c; b.children[1].textContent = x.t; b.onclick = () => watch(s, x.c); return b; }));
   const k = $('card'); k.replaceChildren();
-  if (s === 1 && full(1) && !me.plan) k.innerHTML = '<div class="card up" style="background:' + MAR + ';color:' + INK + '"><b class="D">Your idea is ready. Now build it.</b><p>Seven sessions left. $999, once.</p><a class="b cta" href="index.html#price" style="margin-top:16px;background:' + INK + ';color:#fff">Continue to session 2</a></div>';
+  if (s === 1 && full(1) && !me.plan) k.innerHTML = '<div class="card up" style="background:' + MAR + ';color:' + INK + '"><b class="D">Your idea is ready. Now build it.</b><p>Seven sessions left. $999, once.</p><a class="b cta" href="/dadadu#price" style="margin-top:16px;background:' + INK + ';color:#fff">Continue to session 2</a></div>';
   else if (s === 1) k.innerHTML = '<div class="card" style="background:#34245A"><b class="D">Your mission: ten conversations.</b><p>Ask ten people about the problem, never about your idea.</p></div>';
 }
 async function fin() {
