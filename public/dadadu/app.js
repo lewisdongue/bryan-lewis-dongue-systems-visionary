@@ -7,7 +7,7 @@ let mem = null; const get = () => { try { return localStorage.getItem('dadadu') 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wanted = null;
 const say = (t) => $$('[data-msg]').forEach((m) => { m.textContent = t; });
-function toForm(text) { const s = $('#free'); s.scrollIntoView(); say(text); s.querySelector('input').focus({ preventScroll: true }); }
+function toForm(text) { const s = $('#free'); s.scrollIntoView({ block: 'center' }); say(text); s.querySelector('input').focus({ preventScroll: true }); }
 async function join(e) {
   e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true;
   try { set(await rpc('dadadu_join', { p_email: f.email.value, p_source: new URLSearchParams(location.search).get('utm_source') || document.referrer.split('/')[2] || 'direct' }));
@@ -19,12 +19,22 @@ async function buy(plan) {
   rpc('dadadu_track', { p_step: 'checkout' }).catch(() => {});
   if (!get()) { wanted = plan; toForm('Leave your email first: it opens your student access. Payment comes right after.'); return; }
   try { const r = await pay({ action: 'create', plan, token: get() }); location.href = r.url; return true; }
-  catch (x) { if (x.message === 'bad_request') drop(); note(x.message === 'payments_off' ? 'Enrollment opens very soon. Start session 1 now, it is free.' : x.message === 'sold_out' ? 'All the seats with Lewis are taken. The full program is still open.' : 'The payment page did not open. Nothing was charged. Try again.'); }
+  catch (x) { if (x.message === 'bad_request') drop(); note(x.message === 'payments_off' ? 'Enrollment opens very soon. The first chapter is free meanwhile.' : x.message === 'sold_out' ? 'All the seats with Lewis are taken. The full program is still open.' : 'The payment page did not open. Nothing was charged. Try again.'); }
 }
 function note(t) { $('#note')?.remove(); const n = document.createElement('div'); n.id = 'note'; n.setAttribute('role', 'status'); n.textContent = t; n.style.cssText = 'position:fixed;left:16px;right:16px;bottom:90px;z-index:20;margin:0 auto;max-width:460px;padding:18px 22px;border-radius:16px;background:#fff;color:#0a1a44;box-shadow:0 12px 40px rgba(5,10,28,.35);font-weight:700'; document.body.append(n); setTimeout(() => n.remove(), 9000); }
 $$('form[data-join]').forEach((f) => f.addEventListener('submit', join));
 $$('a[href^="#pay-"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); buy(a.getAttribute('href').slice(5)); }));
-$$('a[href="#free"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toForm('Type your email and you are in. Free, no card.'); }));
+// one-minute preview: plays the first 60 seconds, then offers the choice
+const LIMIT = 60; let player, timer;
+const ended = () => { clearInterval(timer); try { player.pauseVideo(); } catch {} $('#after').hidden = false; };
+function watchPreview() {
+  $('#play').hidden = true; rpc('dadadu_track', { p_step: 'offer' }).catch(() => {});
+  const make = () => { player = new YT.Player('yt', { videoId: 'TMp0V_8rvu4', host: 'https://www.youtube-nocookie.com', playerVars: { autoplay: 1, playsinline: 1, rel: 0, end: LIMIT }, events: { onReady: (e) => e.target.playVideo(), onStateChange: (e) => { clearInterval(timer); if (e.data === 1) timer = setInterval(() => { if (player.getCurrentTime() >= LIMIT) ended(); }, 250); if (e.data === 0) ended(); } } }); };
+  if (window.YT && YT.Player) return make();
+  window.onYouTubeIframeAPIReady = make; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { $('#play').hidden = false; note('The video did not load. Check your connection and press play again.'); }; document.head.append(s);
+}
+$('#play').addEventListener('click', watchPreview);
+$('#again').addEventListener('click', () => { $('#after').hidden = true; player.seekTo(0); player.playVideo(); });
 if (get()) $('[data-mine]').hidden = false;
 // proof tabs and zoom
 const tabs = $$('[role=tab]');
@@ -43,7 +53,7 @@ if (!still) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) ret
 // phone button appears once the first form is gone, and leaves when another form or the prices are on screen
 const bar = $('.bar'), seen = new Set();
 const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle('on', !seen.size); });
-[$('#free'), $('.end'), $('#price'), $('footer')].forEach((e) => io.observe(e));
+[$('.hero'), $('#preview'), $('.end'), $('#price'), $('footer')].forEach((e) => io.observe(e));
 rpc('dadadu_offer').then((o) => { const m = o.find((x) => x.code === 'mentor'); $('[data-left]').textContent = m.left; }).catch(() => {});
 (async () => { const p = new URLSearchParams(location.search);
   if (p.get('paid') && p.get('token')) { note('Checking your payment...'); try { await pay({ action: 'capture', order: p.get('token') }); location.replace('/dadadu/student.html'); } catch { note('The payment is not confirmed yet. Reload this page in a minute.'); } return; }
