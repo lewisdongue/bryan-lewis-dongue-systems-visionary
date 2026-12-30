@@ -54,7 +54,6 @@ if (!still) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) ret
 const bar = $('.bar'), seen = new Set();
 const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle('on', !seen.size); });
 [$('.hero'), $('#preview'), $('.end'), $('#price'), $('footer')].forEach((e) => io.observe(e));
-rpc('dadadu_offer').then((o) => { const m = o.find((x) => x.code === 'mentor'); $('[data-left]').textContent = m.left; }).catch(() => {});
 (async () => { const p = new URLSearchParams(location.search);
   if (p.get('paid') && p.get('token')) { note('Checking your payment...'); try { await pay({ action: 'capture', order: p.get('token') }); location.replace('/dadadu/student.html'); } catch { note('The payment is not confirmed yet. Reload this page in a minute.'); } return; }
   let v; try { v = sessionStorage.getItem('dv'); sessionStorage.setItem('dv', '1'); } catch {}
