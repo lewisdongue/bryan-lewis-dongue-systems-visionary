@@ -18,23 +18,46 @@ section{padding-block:clamp(72px,9vw,128px)}
 .join input{flex:1 1 230px;min-width:0;min-height:62px;padding:0 20px;border:0;border-radius:14px;background:#fff;color:var(--navy);font-weight:600}
 .join .btn{flex:1 0 auto}.msg{margin-top:10px;font-size:15px;font-weight:600;opacity:.92}
 
-/* hero */
-.hero{position:relative;min-height:max(100svh,640px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#0d160d;color:#fff;padding:0}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero picture img{object-position:50% 30%}
-.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(6,14,36,.6),rgba(6,14,36,0) 17%,rgba(6,14,36,0) 56%,rgba(6,14,36,.8) 78%,#061030)}
-.top{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+/* hero: one scroll, egg to flight */
+.hero{position:relative;height:330svh;background:#120a1f;color:#fff;padding:0}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.l{position:absolute;inset:0;pointer-events:none}
+.l picture,.l picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.campus{transform-origin:50% 24%;will-change:transform,filter}
+.campus img{object-position:50% 30%}
+.sky{opacity:0;will-change:opacity,transform}
+.sky img{object-position:50% 60%}
+.cloud{background:url(/dadadu/img/clouds.webp) repeat-x;background-size:auto 100%;opacity:0;will-change:transform,opacity}
+.c1{top:auto;height:34%;bottom:6%;mix-blend-mode:screen}
+.c2{top:auto;height:44%;bottom:-14%;mix-blend-mode:screen;filter:blur(2px)}
+.nest{display:grid;place-items:center;opacity:0;perspective:900px;will-change:transform,opacity}
+.nest img{grid-area:1/1;width:min(78vw,620px);height:auto;filter:drop-shadow(0 40px 50px rgba(40,14,0,.55))}
+.nest .empty{opacity:0}
+.flash{grid-area:1/1;width:min(60vw,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff6d6,rgba(255,194,26,.6) 30%,rgba(255,194,26,0) 70%);opacity:0;transform:translateY(-12%)}
+.eagle{display:grid;place-items:center;opacity:0;will-change:transform,opacity}
+.eagle img{width:min(46vw,380px);height:auto}
+.dust{width:100%;height:100%}
+.shade{background:linear-gradient(rgba(18,10,31,.55),rgba(18,10,31,0) 18%,rgba(18,10,31,0) 52%,rgba(18,10,31,.82) 82%,#120a1f)}
+.stage .top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-stretch:72%;font-size:24px;line-height:1}
 .logo svg{width:44px;height:44px}
 .top a.in{font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
-.hero .low{position:relative;z-index:1;width:100%;padding-bottom:30px}
 [hidden]{display:none!important}
-h1{font-size:clamp(70px,7.6vw,118px);line-height:.86;text-transform:uppercase}
-h1 span{display:inline-block;animation:up .8s cubic-bezier(.2,.8,.2,1) both}h1 span+span{animation-delay:.12s}
-.art{font-size:12px;font-weight:600;opacity:.8;text-align:right;margin-bottom:8px}
-.row{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between;margin-top:14px}
-.hero p.sub{max-width:640px;font-size:clamp(17px,1.6vw,20px);line-height:1.4;font-weight:600}
+h1{position:absolute;z-index:2;left:0;right:0;bottom:0;margin:0 auto;height:100%;pointer-events:none;font-size:clamp(76px,10.4vw,168px);line-height:.84;text-transform:uppercase}
+h1 span{position:absolute;left:clamp(20px,4vw,44px);right:clamp(20px,4vw,44px);bottom:var(--b,236px);will-change:transform,opacity}
+h1 .a3{color:var(--gold);opacity:0}
+.act{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,5vh,52px);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;will-change:transform,opacity}
+.act2,.act3{opacity:0;visibility:hidden}
+.act .btn{pointer-events:auto}
+.act .egg{font-weight:900;font-stretch:68%;font-size:clamp(46px,6vw,92px);line-height:.9;max-width:11ch;text-wrap:balance;color:#fff}
+.act2{flex-direction:column;align-items:flex-start;gap:12px;bottom:auto;top:clamp(84px,14vh,140px)}
+.act2 p.sub{max-width:30ch}.hero p.sub{max-width:600px;font-size:clamp(17px,1.6vw,20px);line-height:1.4;font-weight:600}
+.hint{position:absolute;z-index:2;left:50%;bottom:10px;width:2px;height:34px;margin-left:-1px;background:rgba(255,255,255,.25);overflow:hidden}
+.hint i{position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:drop 1.6s ease-in-out infinite}
+@keyframes drop{to{top:100%}}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+h1{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.flat .hero{height:auto}.flat .stage{position:relative;height:max(100svh,640px)}.flat .hint{display:none}
 
 /* one-minute preview */
 .preview{background:#061030;color:#fff;padding-top:56px}
@@ -134,19 +157,30 @@ dl div{background:#17295c;border-radius:12px;padding:14px 16px}dt{font-size:14px
 footer{background:#061030;color:#aab4d6;font-size:14px;padding:30px 0 110px}
 .bar{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;margin:0 auto;max-width:460px;transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility .3s}
 .bar.on{transform:none;visibility:visible}.bar .btn{width:100%;box-shadow:0 10px 30px rgba(5,10,28,.35)}
-@media(max-width:700px){.pc{width:250px}.in{padding-left:22px}.hero{background:#061030}.hero picture{bottom:auto;top:64px;height:108.5vw}.hero picture img{object-position:50% 0}
-.hero:after{background:linear-gradient(#061030,#061030 64px,rgba(6,16,48,0) 130px,rgba(6,16,48,0) calc(108.5vw - 20px),#061030 calc(108.5vw + 62px))}
-h1 span{display:block}.row .btn{width:100%}.hero{min-height:max(100svh,calc(108.5vw + 420px))}}
+@media(max-width:700px){.pc{width:250px}.in{padding-left:22px}.hero{height:300svh}h1{font-size:clamp(64px,19vw,96px)}h1 span{--b:208px}.act{flex-direction:column;align-items:stretch}.act .btn{width:100%}
+.act2{align-items:flex-start}.nest img{width:92vw}.eagle img{width:64vw}.campus img{object-position:50% 18%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
-.strip{overflow-x:auto}.dup{display:none!important}.fly{transform:none}}
+.strip{overflow-x:auto}.hero{height:auto}.stage{position:relative;height:max(100svh,640px)}.hint{display:none}.dup{display:none!important}.fly{transform:none}}
 </style></head><body>
 <main>
-<section class="hero">
-<picture><source media="(max-width:700px)" srcset="/dadadu/img/campus_p.webp"><img src="/dadadu/img/campus_w.webp" alt="Dadadu: a giant woven nest topped by a golden eagle" fetchpriority="high"></picture>
+<section class="hero" id="flight">
+<div class="stage">
+<div class="l campus"><picture><source media="(max-width:700px)" srcset="/dadadu/img/campus_p.webp"><img src="/dadadu/img/campus_w.webp" alt="Dadadu: a giant woven nest topped by a golden eagle" fetchpriority="high"></picture></div>
+<div class="l sky" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/dadadu/img/sky_p.webp"><img src="/dadadu/img/sky.webp" alt="" decoding="async"></picture></div>
+<div class="l cloud c1" aria-hidden="true"></div>
+<div class="l nest" aria-hidden="true"><img class="full" src="/dadadu/img/nest_full.webp" alt="" decoding="async"><img class="empty" src="/dadadu/img/nest_empty.webp" alt="" decoding="async"><i class="flash"></i></div>
+<div class="l eagle" aria-hidden="true"><img src="/dadadu/img/eagle_fly.webp" alt="" decoding="async"></div>
+<div class="l cloud c2" aria-hidden="true"></div>
+<canvas class="l dust" aria-hidden="true"></canvas>
+<div class="l shade" aria-hidden="true"></div>
 <div class="w top"><span class="logo"><svg viewBox="0 0 640 640" aria-hidden="true"><path d="M3 41L26 62L53 81L52 84L5 67L31 87L30 89L21 89L40 106L39 112L48 121L46 129L57 138L53 142L55 143L53 146L69 155L66 160L73 168L73 175L81 181L81 187L91 194L92 200L100 206L100 212L108 217L120 229L122 234L137 243L144 254L151 256L155 262L160 264L163 271L172 278L176 285L181 286L194 297L197 297L202 306L195 322L122 347L121 349L127 354L131 370L139 373L145 379L168 383L172 388L179 389L227 361L239 357L268 355L274 357L280 363L280 367L290 370L295 375L304 376L325 396L334 399L348 411L353 412L358 418L370 419L374 424L382 426L389 432L400 433L406 440L420 440L440 456L447 456L452 453L459 462L469 464L477 461L488 467L496 467L514 479L521 474L545 494L545 489L534 466L536 464L558 482L579 494L552 462L553 457L576 474L601 484L574 465L563 454L566 453L592 465L610 468L592 462L570 448L595 455L570 444L569 441L508 399L481 376L441 354L379 313L369 303L370 298L385 293L400 295L403 297L402 301L407 297L409 292L408 284L395 272L374 262L358 263L325 260L291 242L240 192L208 156L159 121L109 77L83 41L65 3L65 15L73 35L73 41L81 55L101 79L64 44L36 7L39 19L50 38L88 77L85 78L16 25L30 43L71 78L66 78Z" fill="#fff" transform="translate(10,0)"/><g fill="none" stroke="#ffc21a" stroke-width="38" stroke-linecap="round"><path d="M60 470C190 560 450 560 580 455"/><path d="M130 560C250 625 400 625 515 545"/></g></svg>Dadadu University</span><a class="in" data-mine href="/dadadu/student.html" hidden>My nest</a></div>
-<div class="w low"><h1><span>Build it.</span> <span>Leave the nest.</span></h1>
-<div class="row"><p class="sub">The startup course by the founder who took his business from 800 to over 250,000 members in under two months.</p>
-<a class="btn gold" href="#preview">Watch the 1-minute preview</a></div></div></section>
+<h1 class="w"><span class="a1">Build it.</span> <span class="a3">Leave the nest.</span></h1>
+<div class="w act act1"><p class="sub">The startup course by the founder who took his business from 800 to over 250,000 members in under two months.</p>
+<a class="btn gold" href="#preview">Watch the 1-minute preview</a></div>
+<div class="w act act2"><p class="egg">Every company starts as an egg.</p><p class="sub">Eight sessions turn your idea into a company that flies on its own.</p></div>
+<div class="w act act3"><p class="sub">Your first session takes 30 minutes.</p><a class="btn gold" href="#preview">Watch the 1-minute preview</a></div>
+<span class="hint" aria-hidden="true"><i></i></span>
+</div></section>
 
 <section class="preview" id="preview"><div class="w"><h2>One minute. Then you decide.</h2>
 <div class="screen" id="screen"><button id="play" aria-label="Play the 1-minute preview"><img src="https://i.ytimg.com/vi/TMp0V_8rvu4/maxresdefault.jpg" alt="" loading="lazy"><i></i></button><div id="yt"></div>
@@ -197,4 +231,4 @@ h1 span{display:block}.row .btn{width:100%}.hero{min-height:max(100svh,calc(108.
 </main>
 <footer><div class="w">© 2026 Dadadu University, Lewis Dongue. Eagle photo: Jeremy N. Moore, U.S. Fish and Wildlife Service.</div></footer>
 <div class="bar"><a class="btn gold" href="#pay-program">Enroll for $999</a></div>
-<script src="/dadadu/app.js"></script></body></html>
+<script src="/dadadu/app.js"></script><script src="/dadadu/flight.js"></script></body></html>
