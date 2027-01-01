@@ -1,7 +1,7 @@
 // Dadadu hero: the campus picture builds itself like a jigsaw puzzle in under 8 seconds.
 // The ground lands first, then the buildings and the nest, the golden eagle last.
 (() => {
-  const box = document.querySelector('#flight .campus');
+  const box = document.querySelector('.campus');
   const img = box && box.querySelector('img');
   if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (scrollY > innerHeight * 0.5) return;
