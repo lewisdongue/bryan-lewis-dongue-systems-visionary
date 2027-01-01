@@ -158,14 +158,14 @@ footer{background:#061030;color:#aab4d6;font-size:14px;padding:30px 0 110px}
 .bar{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;margin:0 auto;max-width:460px;transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility .3s}
 .bar.on{transform:none;visibility:visible}.bar .btn{width:100%;box-shadow:0 10px 30px rgba(5,10,28,.35)}
 @media(max-width:700px){.pc{width:250px}.in{padding-left:22px}.hero{height:300svh}h1{font-size:clamp(64px,19vw,96px)}h1 span{--b:208px}.act{flex-direction:column;align-items:stretch}.act .btn{width:100%}
-.act2{align-items:flex-start}.nest img{width:92vw}.eagle img{width:64vw}.campus img{object-position:50% 18%}}
+.act2{align-items:flex-start}.nest img{width:92vw}.eagle img{width:64vw}.campus{top:calc(38svh - 28.1vw);bottom:auto;height:56.25vw;transform-origin:50% 30%;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}.campus img{object-position:50% 50%}.shade{background:none}.hero .stage{background:#120a1f}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
 .strip{overflow-x:auto}.hero{height:auto}.stage{position:relative;height:max(100svh,640px)}.hint{display:none}.dup{display:none!important}.fly{transform:none}}
 </style></head><body>
 <main>
 <section class="hero" id="flight">
 <div class="stage">
-<div class="l campus"><picture><source media="(max-width:700px)" srcset="/dadadu/img/campus_p.webp"><img src="/dadadu/img/campus_w.webp" alt="Dadadu: a giant woven nest topped by a golden eagle" fetchpriority="high"></picture></div>
+<div class="l campus"><picture><img src="/dadadu/img/campus_w.webp" alt="Dadadu: a giant woven nest topped by a golden eagle" fetchpriority="high"></picture></div>
 <div class="l sky" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/dadadu/img/sky_p.webp"><img src="/dadadu/img/sky.webp" alt="" decoding="async"></picture></div>
 <div class="l cloud c1" aria-hidden="true"></div>
 <div class="l nest" aria-hidden="true"><img class="full" src="/dadadu/img/nest_full.webp" alt="" decoding="async"><img class="empty" src="/dadadu/img/nest_empty.webp" alt="" decoding="async"><i class="flash"></i></div>
