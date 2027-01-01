@@ -16,8 +16,6 @@
   const inout = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const show = (el, o) => { el.style.opacity = o; el.style.visibility = o < 0.02 ? 'hidden' : 'visible'; };
 
-  // the nest building starts close up (founder, Jan 1 2027): about 1.6x on phones, 1.7x on computers
-  const Z = () => (innerWidth < 700 ? 1.6 : 1.7);
   let p = 0, tx = 0, ty = 0, px = 0, py = 0, vw = innerWidth, vh = innerHeight;
 
   function progress() {
@@ -28,7 +26,7 @@
   function paint(t) {
     // camera push into the eagle on the nest, then the picture melts into the sky
     const push = inout(seg(p, 0, 0.44));
-    L.campus.style.transform = `translate3d(${-px * 10}px,${-py * 8}px,0) scale(${Z() + push * 1.05})`;
+    L.campus.style.transform = `translate3d(${-px * 10}px,${-py * 8}px,0) scale(${1.04 + push * 1.05})`;
     L.campus.style.filter = `blur(${seg(p, 0.26, 0.42) * 6}px) brightness(${1 + seg(p, 0.3, 0.42) * 0.5})`;
     L.campus.style.opacity = 1 - seg(p, 0.34, 0.45);
 
