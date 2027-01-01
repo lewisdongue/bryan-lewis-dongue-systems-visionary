@@ -1,63 +1,96 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>My nest, Dadadu University</title><meta name="description" content="Learn to build a startup with Lewis Dongue. The first chapter is free."><link rel="icon" href="/favicon.png"><style>@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/dadadu/img/archivo.woff2) format('woff2')}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#F4F2F8}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1747d1;outline-offset:3px}
-@keyframes flyin{from{transform:translate(-120%,46%) scale(.32) rotate(-8deg)}to{transform:none}}
-@keyframes bob{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(9px,-15px) rotate(-1.4deg)}70%{transform:translate(-7px,7px) rotate(.9deg)}}
-@keyframes rise{from{transform:translateY(34%)}to{transform:none}}
-@keyframes up{from{transform:translateY(38px);opacity:0}to{transform:none;opacity:1}}
-@keyframes line{from{transform:translateY(112%)}to{transform:none}}
-@keyframes sway{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.55deg)}}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-2px)}}
-@keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.6%,-1.2%)}}
-@keyframes sheen{0%,62%{transform:translateX(-120%)}86%,100%{transform:translateX(120%)}}
-@keyframes sun{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.16)}}
-@keyframes cross{0%{transform:translate(-40vw,60px) scale(.8)}100%{transform:translate(118vw,-160px) scale(1)}}
-@keyframes ken{from{transform:scale(1)}to{transform:scale(1.09) translate(1.5%,-1.5%)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,182,39,.65)}70%,100%{box-shadow:0 0 0 26px rgba(255,182,39,0)}}
-@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.16)}100%{transform:none}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
-.flyin{animation:flyin 3.4s cubic-bezier(.16,.72,.2,1) both}
-.bob{animation:bob 7s ease-in-out infinite}
-.rise{animation:rise 1.7s cubic-bezier(.16,.8,.2,1) both}
-.sway{transform-origin:50% 90%;animation:sway 6.5s ease-in-out infinite}
-.breathe{transform-origin:50% 100%;animation:breathe 5s ease-in-out infinite}
-.pan{animation:pan 26s ease-in-out infinite alternate}
-.up{animation:up .9s cubic-bezier(.16,.8,.2,1) both}
-.ln{animation:line 1s cubic-bezier(.16,.8,.2,1) both}
-.sheen{animation:sheen 4.2s ease-in-out infinite}
-.sun{animation:sun 6s ease-in-out infinite}
-.ken{animation:ken 18s ease-in-out infinite alternate}
-.pulse{animation:pulse 2s ease-out infinite}
-.pop{animation:pop .45s cubic-bezier(.2,.8,.3,1) both}
-.cta{transition:transform .18s ease}.cta:hover{transform:translateY(-3px);opacity:1}.cta:active{transform:scale(.97)}
-.row{transition:transform .3s cubic-bezier(.2,.8,.3,1)}.row:hover{transform:translateX(14px)}
-@supports (animation-timeline:view()){
-@keyframes rv{from{transform:translateY(70px);opacity:.12}to{transform:none;opacity:1}}
-@keyframes rl{from{transform:translateX(-60px);opacity:.12}to{transform:none;opacity:1}}
-@keyframes zo{from{transform:scale(.84);opacity:.3}to{transform:none;opacity:1}}
-.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-.rl{animation:rl linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-.zo{animation:zo linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>My nest, Dadadu University</title><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#f3f7fd"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#f3f7fd;--ink:#0d1733;--sub:#5d6b86;--line:#e3eaf5;--b1:#5ab4ff;--b2:#1f7bf0;--navy:#030b3f;--green:#16b36c}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--b2);outline-offset:3px}[hidden]{display:none!important}
+h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:800}p{margin:0}
+.w{max-width:1180px;margin:0 auto;padding:0 16px 120px}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 0 14px;background:linear-gradient(var(--bg) 70%,rgba(243,247,253,0))}
+.pill{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px -8px rgba(13,23,51,.25);font-weight:800;font-size:17px}
+.pill svg{width:30px;height:30px}.pill svg path[fill="#fff"]{fill:var(--ink)}
+.pill.btn2{padding:0 18px;font-size:15px}
+.blue{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;background:linear-gradient(180deg,var(--b1),var(--b2));color:#fff;box-shadow:0 10px 26px -8px rgba(31,123,240,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.blue:active{transform:scale(.97)}
+.card{background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:22px}
+/* home */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px 20px;align-items:center;border-radius:32px;background:linear-gradient(180deg,#fff,#e6f1ff);box-shadow:0 0 0 1px var(--line);padding:24px}
+.hero h1{font-size:clamp(28px,7.6vw,44px);line-height:1.05}.hero h1 span{background:linear-gradient(180deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);margin-top:8px}
+.next{grid-column:1/-1;margin-top:4px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:22px;background:var(--navy);color:#fff;box-shadow:0 18px 40px -20px rgba(3,11,63,.8)}
+.next i{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--b1),var(--b2));animation:pulse 2.4s infinite}
+.next small{display:block;color:#b9cdfa;font-size:13px;font-weight:600}.next b{display:block;font-size:18px;line-height:1.2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,180,255,.6)}70%,100%{box-shadow:0 0 0 18px rgba(90,180,255,0)}}
+/* the tube */
+.tube{position:relative;width:64px;height:170px;border-radius:32px;background:linear-gradient(90deg,#e9f1fc,#fff 45%,#e3ecf9);box-shadow:inset 0 0 0 2px #d6e3f5,0 14px 30px -14px rgba(13,23,51,.35);overflow:hidden;flex:none}
+.tube .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7cc8ff,var(--b2));transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.tube .liq:before,.tube .liq:after{content:'';position:absolute;left:-50%;width:200%;height:22px;top:-11px;border-radius:40%;background:#8fd0ff;animation:wave 4s linear infinite}
+.tube .liq:after{background:rgba(255,255,255,.35);animation-duration:6s;top:-14px}
+@keyframes wave{to{transform:translateX(25%) rotate(360deg)}}
+.tube .shine{position:absolute;left:10px;top:12px;bottom:12px;width:8px;border-radius:8px;background:rgba(255,255,255,.7)}
+.tube b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:17px;font-weight:800;color:var(--ink);mix-blend-mode:normal;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.tube.sm{width:22px;height:64px;border-radius:12px}.tube.sm .shine{left:4px;width:4px;top:6px;bottom:6px}.tube.sm .liq:before,.tube.sm .liq:after{height:10px;top:-5px}
+.grid{display:grid;gap:14px;margin-top:18px}
+h2{font-size:26px;margin:28px 0 12px}
+.ses{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ses[aria-current=true]{box-shadow:0 0 0 2px var(--b2),0 14px 30px -18px rgba(31,123,240,.7)}
+.ses .n{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#eaf3ff;color:var(--b2)}
+.ses .n.ok{background:var(--green);color:#fff}
+.ses .t{flex:1}.ses .t b{display:block;font-size:17px;line-height:1.25}.ses .t small{color:var(--sub);font-size:13px;font-weight:600}
+.ses .lock{font-size:12px;font-weight:800;color:var(--b2);background:#eaf3ff;padding:6px 10px;border-radius:999px}
+/* watch */
+.wgrid{display:grid;gap:16px}
+.player{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 24px 50px -24px rgba(3,11,63,.7)}
+.player video,.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.player img{animation:ken 24s ease-in-out infinite alternate}
+@keyframes ken{to{transform:scale(1.08)}}
+.soon{position:absolute;left:14px;bottom:14px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);font-weight:700;font-size:15px}
+.fs{position:absolute;right:12px;top:12px;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(13,23,51,.55);backdrop-filter:blur(8px);color:#fff}
+.fs svg{width:22px;height:22px}
+.player:fullscreen{border-radius:0;aspect-ratio:auto}.player:fullscreen video,.player:fullscreen img{object-fit:contain}
+.player:-webkit-full-screen{border-radius:0}
+.chips{display:flex;gap:6px;margin:14px 0 6px}.chips i{flex:1;height:8px;border-radius:8px;background:#dfe8f6}.chips i.on{background:linear-gradient(90deg,var(--b1),var(--b2))}.chips i.now{background:#b9dcff}
+.meta{color:var(--sub);font-weight:700;font-size:14px}
+.wt{font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:6px 0 16px}
+.side{display:flex;gap:14px;align-items:stretch}
+.side .tube{height:auto;min-height:240px}
+.chs{flex:1;display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:700;font-size:15px;line-height:1.3}
+.ch span:first-child{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eaf3ff;color:var(--b2);font-size:14px}
+.ch.ok span:first-child{background:var(--green);color:#fff}
+.ch[aria-current=true]{box-shadow:0 0 0 2px var(--b2)}
+.mission{margin-top:14px;border-radius:24px;padding:18px;background:radial-gradient(120% 90% at 50% 0,#123a9e 0,#061a6b 45%,var(--navy) 80%);color:#fff}
+.mission b{font-size:19px;display:block}.mission p{color:#c9d8ff;margin-top:6px}
+.mission .blue{margin-top:14px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:50;transform:translateX(-50%);padding:14px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 18px 40px -16px rgba(3,11,63,.6);animation:tin .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tin{from{opacity:0;transform:translate(-50%,20px)}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(min-width:900px){
+.w{padding:0 32px 60px}
+.hero{grid-template-columns:auto 1fr auto;padding:40px 44px;gap:36px}
+.hero .tube{width:86px;height:240px;border-radius:44px}
+.hero h1{font-size:52px}
+.next{grid-column:auto;margin:0;width:340px}
+.grid.two{grid-template-columns:1fr 1fr}
+.wgrid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:90px}
 }
-body{background:#eef1f8;color:#0a1a44;font-family:'Archivo',system-ui,sans-serif}
-.D{font-family:'Archivo','Arial Narrow',sans-serif;letter-spacing:-.035em}
-.w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px) 40px;box-sizing:border-box}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:16px;font-size:18px;font-weight:700;box-sizing:border-box}
-.g{display:flex;flex-wrap:wrap;gap:24px 56px}.g>*{flex:1 1 480px;min-width:0}
-#pct{margin:0;font-size:clamp(88px,12.4vw,170px);line-height:.84;font-weight:800;color:#1747d1;font-variant-numeric:tabular-nums}
-.nest{position:relative;aspect-ratio:1/.72}.nest img{position:absolute;left:0;bottom:0;width:100%;transition:opacity .9s ease}
-ol{list-style:none;margin:0;padding:0}.s{display:flex;width:100%;align-items:center;gap:14px;min-height:58px;padding:7px 14px;border:0;border-radius:18px;background:none;color:#0a1a44;text-align:left;font-size:21px;font-weight:700;transition:background .3s,transform .25s}.s:hover{transform:translateX(6px)}.s[aria-current=true]{background:#fff}
-.n{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#cfd8f2}
-.s small{margin-left:auto;font:600 14px 'Archivo',sans-serif;letter-spacing:0;color:#4a5373;white-space:nowrap}
-#watch{background:#0a1a44;color:#fff;min-height:100vh}
-.vid{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#17295c}.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.vid p{position:absolute;left:16px;bottom:16px;margin:0;padding:12px 18px;border-radius:14px;background:#0a1a44;font-weight:700;font-size:17px}
-.bar{display:flex;gap:5px;margin:16px 0}.bar i{flex:1;height:9px;border-radius:9px;background:#3a4a80;transition:background .4s}.bar i.on{background:#ffc21a}
-.c{display:flex;width:100%;align-items:center;gap:14px;min-height:54px;padding:8px 14px;border:0;border-radius:14px;background:none;color:#fff;text-align:left;font-size:17px;font-weight:600;transition:background .3s}.c[aria-current=true]{background:#17295c}.c span:first-child{width:28px;flex:none;color:#ffc21a}
-.card{border-radius:24px;padding:24px 26px;margin-top:22px}.card b{display:block;font-size:28px;line-height:1.08}.card p{margin:8px 0 0;font-size:17px;line-height:1.5}
-[hidden]{display:none!important}@media(max-width:700px){.g>*{flex-basis:100%}.vid{margin:0 -20px;border-radius:0}.s{font-size:19px;padding:6px 8px;gap:12px}#pct{font-size:92px}#fin{width:100%}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.D{font-stretch:68%;font-weight:900;letter-spacing:0}.D{font-stretch:68%;font-weight:900;letter-spacing:0}.D{font-stretch:68%;font-weight:900;letter-spacing:0}.D{font-stretch:68%;font-weight:900;letter-spacing:0}.D{font-stretch:68%;font-weight:900;letter-spacing:0}.D{font-stretch:68%;font-weight:900;letter-spacing:0}</style></head><body>
-<div id="home" hidden><div class="w"><header><a href="/dadadu"><div style="display: flex; align-items: center; gap: 10px"><svg viewBox="0 0 640 640" aria-hidden="true" style="display: block; width: 44px; height: 44px; flex: none"><path d="M3 41L26 62L53 81L52 84L5 67L31 87L30 89L21 89L40 106L39 112L48 121L46 129L57 138L53 142L55 143L53 146L69 155L66 160L73 168L73 175L81 181L81 187L91 194L92 200L100 206L100 212L108 217L120 229L122 234L137 243L144 254L151 256L155 262L160 264L163 271L172 278L176 285L181 286L194 297L197 297L202 306L195 322L122 347L121 349L127 354L131 370L139 373L145 379L168 383L172 388L179 389L227 361L239 357L268 355L274 357L280 363L280 367L290 370L295 375L304 376L325 396L334 399L348 411L353 412L358 418L370 419L374 424L382 426L389 432L400 433L406 440L420 440L440 456L447 456L452 453L459 462L469 464L477 461L488 467L496 467L514 479L521 474L545 494L545 489L534 466L536 464L558 482L579 494L552 462L553 457L576 474L601 484L574 465L563 454L566 453L592 465L610 468L592 462L570 448L595 455L570 444L569 441L508 399L481 376L441 354L379 313L369 303L370 298L385 293L400 295L403 297L402 301L407 297L409 292L408 284L395 272L374 262L358 263L325 260L291 242L240 192L208 156L159 121L109 77L83 41L65 3L65 15L73 35L73 41L81 55L101 79L64 44L36 7L39 19L50 38L88 77L85 78L16 25L30 43L71 78L66 78Z" fill="#0a1a44" transform="translate(10,0)"/><g fill="none" stroke="#1747d1" stroke-width="38" stroke-linecap="round"><path d="M60 470C190 560 450 560 580 455"/><path d="M130 560C250 625 400 625 515 545"/></g></svg><span style="font-family: 'Bricolage Grotesque', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #0a1a44">Dadadu University</span></div></a><a class="b cta" id="up" href="/dadadu#price" style="background:#1747d1;color:#fff;min-height:46px;font-size:16px;padding:0 20px">Enroll</a></header>
-<div class="g"><section><h1 id="pct" class="D">0%</h1><p id="line" style="margin:14px 0 0;font-size:19px;line-height:1.4"></p><div class="nest" role="img" aria-label="Your nest"><div class="sway" style="position:absolute;inset:0"><img data-st="1" src="/dadadu/img/st1.webp" alt="" style="opacity:0"><img data-st="2" src="/dadadu/img/st2.webp" alt="" style="opacity:0"><img data-st="3" src="/dadadu/img/st3.webp" alt="" style="opacity:0"><img data-st="4" src="/dadadu/img/st4.webp" alt="" style="opacity:0"><img data-st="5" src="/dadadu/img/st5.webp" alt="" style="opacity:0"><img data-st="6" src="/dadadu/img/st6.webp" alt="" style="opacity:0"><img data-st="7" src="/dadadu/img/st7.webp" alt="" style="opacity:0"><img data-st="8" src="/dadadu/img/nest_empty.webp" alt="" style="opacity:0"></div><div id="fly" class="leave bob" hidden style="position:absolute;left:38%;top:-6%;width:50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/dadadu/img/eagle_still.webp"><img src="/dadadu/img/eagle_fly.webp" alt="" class=""  style="display: block; width:100%;height:auto;position:static"></picture></div></div></section>
-<section style="display:flex;flex-direction:column;gap:18px"><button id="go" class="cta" style="display:flex;align-items:center;gap:18px;padding:20px 22px;border:0;border-radius:24px;background:#0a1a44;color:#fff;text-align:left"><span class="pulse" style="width:60px;height:60px;flex:none;border-radius:50%;background:#ffc21a;display:flex;align-items:center;justify-content:center"><svg width="25" height="25" viewBox="0 0 24 24" fill="#0a1a44" aria-hidden="true" style="flex: none"><path d="M7 4v16l13-8z"/></svg></span><span><span id="gono" style="display:block;font-size:15px;font-weight:600;color:#c9d1ee"></span><b id="got" class="D" style="display:block;font-size:25px;line-height:1.1;margin-top:4px"></b></span></button><ol id="list"></ol></section></div></div></div>
-<div id="watch" hidden><div class="w"><header><button id="back" class="b" style="background:none;color:#fff;padding:0;min-height:44px;font-size:16px">My nest</button><div style="display: flex; align-items: center; gap: 10px"><svg viewBox="0 0 640 640" aria-hidden="true" style="display: block; width: 38px; height: 38px; flex: none"><path d="M3 41L26 62L53 81L52 84L5 67L31 87L30 89L21 89L40 106L39 112L48 121L46 129L57 138L53 142L55 143L53 146L69 155L66 160L73 168L73 175L81 181L81 187L91 194L92 200L100 206L100 212L108 217L120 229L122 234L137 243L144 254L151 256L155 262L160 264L163 271L172 278L176 285L181 286L194 297L197 297L202 306L195 322L122 347L121 349L127 354L131 370L139 373L145 379L168 383L172 388L179 389L227 361L239 357L268 355L274 357L280 363L280 367L290 370L295 375L304 376L325 396L334 399L348 411L353 412L358 418L370 419L374 424L382 426L389 432L400 433L406 440L420 440L440 456L447 456L452 453L459 462L469 464L477 461L488 467L496 467L514 479L521 474L545 494L545 489L534 466L536 464L558 482L579 494L552 462L553 457L576 474L601 484L574 465L563 454L566 453L592 465L610 468L592 462L570 448L595 455L570 444L569 441L508 399L481 376L441 354L379 313L369 303L370 298L385 293L400 295L403 297L402 301L407 297L409 292L408 284L395 272L374 262L358 263L325 260L291 242L240 192L208 156L159 121L109 77L83 41L65 3L65 15L73 35L73 41L81 55L101 79L64 44L36 7L39 19L50 38L88 77L85 78L16 25L30 43L71 78L66 78Z" fill="#fff" transform="translate(10,0)"/><g fill="none" stroke="#ffc21a" stroke-width="38" stroke-linecap="round"><path d="M60 470C190 560 450 560 580 455"/><path d="M130 560C250 625 400 625 515 545"/></g></svg><span style="font-family: 'Bricolage Grotesque', 'Arial Narrow', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff">Dadadu University</span></div></header>
-<div class="g"><section style="flex-grow:2"><div class="vid" id="vid"></div><div class="bar" id="bar"></div><p id="wno" style="margin:0;font-size:16px;font-weight:600;color:#c9d1ee"></p><h1 id="wt" class="D" style="margin:6px 0 18px;font-size:clamp(32px,3.6vw,48px);line-height:1;font-weight:800"></h1><button id="fin" class="b cta" style="background:#fff;color:#0a1a44"></button><div id="card"></div></section><section><div id="chs"></div></section></div></div></div>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="w">
+<div id="home" hidden>
+<header class="top"><a class="pill" href="/dadadu"><svg viewBox="0 0 640 640" aria-hidden="true"><path d="M3 41L26 62L53 81L52 84L5 67L31 87L30 89L21 89L40 106L39 112L48 121L46 129L57 138L53 142L55 143L53 146L69 155L66 160L73 168L73 175L81 181L81 187L91 194L92 200L100 206L100 212L108 217L120 229L122 234L137 243L144 254L151 256L155 262L160 264L163 271L172 278L176 285L181 286L194 297L197 297L202 306L195 322L122 347L121 349L127 354L131 370L139 373L145 379L168 383L172 388L179 389L227 361L239 357L268 355L274 357L280 363L280 367L290 370L295 375L304 376L325 396L334 399L348 411L353 412L358 418L370 419L374 424L382 426L389 432L400 433L406 440L420 440L440 456L447 456L452 453L459 462L469 464L477 461L488 467L496 467L514 479L521 474L545 494L545 489L534 466L536 464L558 482L579 494L552 462L553 457L576 474L601 484L574 465L563 454L566 453L592 465L610 468L592 462L570 448L595 455L570 444L569 441L508 399L481 376L441 354L379 313L369 303L370 298L385 293L400 295L403 297L402 301L407 297L409 292L408 284L395 272L374 262L358 263L325 260L291 242L240 192L208 156L159 121L109 77L83 41L65 3L65 15L73 35L73 41L81 55L101 79L64 44L36 7L39 19L50 38L88 77L85 78L16 25L30 43L71 78L66 78Z" fill="#fff" transform="translate(10,0)"/><g fill="none" stroke="#ffc21a" stroke-width="38" stroke-linecap="round"><path d="M60 470C190 560 450 560 580 455"/><path d="M130 560C250 625 400 625 515 545"/></g></svg>Dadadu</a><a class="pill btn2" id="up" href="/dadadu#courses">Enroll</a></header>
+<div class="hero"><div class="tube" id="T"><div class="liq"></div><span class="shine"></span><b id="pct">0%</b></div>
+<div><h1>Your nest is <span id="word">starting</span>.</h1><p id="line">Every chapter you finish fills your tube. At 100%, your startup leaves the nest.</p></div>
+<button class="next" id="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i><span><small id="gono"></small><b id="got"></b></span></button></div>
+<h2>Your eight sessions</h2><div class="grid two" id="list"></div>
+</div>
+<div id="watch" hidden>
+<header class="top"><button class="pill btn2" id="back">← My nest</button><a class="pill" href="/dadadu"><svg viewBox="0 0 640 640" aria-hidden="true"><path d="M3 41L26 62L53 81L52 84L5 67L31 87L30 89L21 89L40 106L39 112L48 121L46 129L57 138L53 142L55 143L53 146L69 155L66 160L73 168L73 175L81 181L81 187L91 194L92 200L100 206L100 212L108 217L120 229L122 234L137 243L144 254L151 256L155 262L160 264L163 271L172 278L176 285L181 286L194 297L197 297L202 306L195 322L122 347L121 349L127 354L131 370L139 373L145 379L168 383L172 388L179 389L227 361L239 357L268 355L274 357L280 363L280 367L290 370L295 375L304 376L325 396L334 399L348 411L353 412L358 418L370 419L374 424L382 426L389 432L400 433L406 440L420 440L440 456L447 456L452 453L459 462L469 464L477 461L488 467L496 467L514 479L521 474L545 494L545 489L534 466L536 464L558 482L579 494L552 462L553 457L576 474L601 484L574 465L563 454L566 453L592 465L610 468L592 462L570 448L595 455L570 444L569 441L508 399L481 376L441 354L379 313L369 303L370 298L385 293L400 295L403 297L402 301L407 297L409 292L408 284L395 272L374 262L358 263L325 260L291 242L240 192L208 156L159 121L109 77L83 41L65 3L65 15L73 35L73 41L81 55L101 79L64 44L36 7L39 19L50 38L88 77L85 78L16 25L30 43L71 78L66 78Z" fill="#fff" transform="translate(10,0)"/><g fill="none" stroke="#ffc21a" stroke-width="38" stroke-linecap="round"><path d="M60 470C190 560 450 560 580 455"/><path d="M130 560C250 625 400 625 515 545"/></g></svg>Dadadu</a></header>
+<div class="wgrid"><section>
+<div class="player" id="vid"></div>
+<div class="chips" id="bar"></div>
+<p class="meta" id="wno"></p><h1 class="wt" id="wt"></h1>
+<button class="blue" id="fin"></button><div id="card"></div></section>
+<aside class="side"><div class="tube" id="ST"><div class="liq"></div><span class="shine"></span><b id="spct">0%</b></div><div class="chs" id="chs"></div></aside></div>
+</div></div>
 <script src="/dadadu/student.js"></script></body></html>

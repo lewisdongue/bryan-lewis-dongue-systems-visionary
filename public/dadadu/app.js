@@ -24,17 +24,17 @@ async function buy(plan) {
 function note(t) { $('#note')?.remove(); const n = document.createElement('div'); n.id = 'note'; n.setAttribute('role', 'status'); n.textContent = t; n.style.cssText = 'position:fixed;left:16px;right:16px;bottom:90px;z-index:20;margin:0 auto;max-width:460px;padding:18px 22px;border-radius:16px;background:#fff;color:#0a1a44;box-shadow:0 12px 40px rgba(5,10,28,.35);font-weight:700'; document.body.append(n); setTimeout(() => n.remove(), 9000); }
 $$('form[data-join]').forEach((f) => f.addEventListener('submit', join));
 $$('a[href^="#pay-"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); buy(a.getAttribute('href').slice(5)); }));
-// one-minute preview: plays the first 60 seconds, then offers the choice
-const LIMIT = 60; let player, timer;
-const ended = () => { clearInterval(timer); try { player.pauseVideo(); } catch {} $('#after').hidden = false; };
+// the preview: a short film hosted on the site, then the choice
+const pv = $('#pv');
+const ended = () => { $('#after').hidden = false; };
 function watchPreview() {
-  $('#play').hidden = true; rpc('dadadu_track', { p_step: 'offer' }).catch(() => {});
-  const make = () => { player = new YT.Player('yt', { videoId: 'TMp0V_8rvu4', host: 'https://www.youtube-nocookie.com', playerVars: { autoplay: 1, playsinline: 1, rel: 0, end: LIMIT }, events: { onReady: (e) => e.target.playVideo(), onStateChange: (e) => { clearInterval(timer); if (e.data === 1) timer = setInterval(() => { if (player.getCurrentTime() >= LIMIT) ended(); }, 250); if (e.data === 0) ended(); } } }); };
-  if (window.YT && YT.Player) return make();
-  window.onYouTubeIframeAPIReady = make; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { $('#play').hidden = false; note('The video did not load. Check your connection and press play again.'); }; document.head.append(s);
+  $('#play').hidden = true; pv.hidden = false; $('#pvfs').hidden = false; rpc('dadadu_track', { p_step: 'offer' }).catch(() => {});
+  pv.play().catch(() => { note('The video did not start. Press play again.'); });
 }
+pv.addEventListener('ended', ended);
 $('#play').addEventListener('click', watchPreview);
-$('#again').addEventListener('click', () => { $('#after').hidden = true; player.seekTo(0); player.playVideo(); });
+$('#again').addEventListener('click', () => { $('#after').hidden = true; pv.currentTime = 0; pv.play().catch(() => {}); });
+$('#pvfs').addEventListener('click', () => { const box = $('#screen'); if (document.fullscreenElement) return document.exitFullscreen(); if (box.requestFullscreen) box.requestFullscreen().catch(() => pv.webkitEnterFullscreen && pv.webkitEnterFullscreen()); else if (pv.webkitEnterFullscreen) pv.webkitEnterFullscreen(); });
 if (get()) $('[data-mine]').hidden = false;
 // proof tabs and zoom
 const tabs = $$('[role=tab]');
