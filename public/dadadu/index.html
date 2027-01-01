@@ -114,6 +114,48 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:26px 0 0}
 .dock .globe[aria-current=page]{box-shadow:0 14px 34px -8px rgba(6,122,72,.9),0 0 0 6px #fff,0 0 0 8px #bff1d8}
 
 .bar{display:none!important}
+.chips{display:none}
+@media(min-width:900px){
+#v-home .wrap{max-width:1240px;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
+#v-home .wrap>*{grid-column:1/-1}
+#v-home .wrap>.big-card{grid-column:auto;margin-top:20px;padding:56px 32px}
+#v-home main,main{padding-top:96px}
+#v-home .hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;column-gap:48px;text-align:left;padding:64px 56px;border-radius:36px;background:radial-gradient(90% 120% at 100% 0,#d9ebff 0,rgba(217,235,255,0) 60%),linear-gradient(180deg,#fff,#eef5ff)}
+#v-home .hero>h1,#v-home .hero>.sub,#v-home .hero>.btn,#v-home .hero>.rate{grid-column:1}
+#v-home .hero h1{font-size:clamp(56px,5.6vw,84px);line-height:.98;align-self:end}
+#v-home .hero .sub{margin:22px 0 30px;font-size:20px;max-width:26ch}
+#v-home .hero .btn{justify-self:start;min-height:62px;padding:0 36px;font-size:18px}
+#v-home .hero .rate{margin-top:16px}
+#v-home .hero .campus{grid-column:2;grid-row:1/5;margin:0;aspect-ratio:4/3.3;border-radius:28px;box-shadow:0 40px 80px -40px rgba(13,23,51,.55)}
+#v-home .chips{display:block;position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;display:flex;gap:6px;align-items:baseline;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(13,23,51,.45);font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.chip b{color:var(--ink);font-size:16px}
+.chip.c1{left:calc(41.7% + 8px);top:22%}
+.chip.c2{right:20px;top:46%;animation-delay:-2s}
+.chip.c3{left:calc(41.7% + 40px);bottom:12%;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#v-home .trust{grid-column:1/-1;margin:28px 0 0;font-size:15px}
+#v-home .big-card .n{font-size:clamp(72px,6.4vw,104px)}
+#v-home section{margin-top:72px}
+#v-home h2{font-size:clamp(40px,3.6vw,56px)}
+#v-home .strip{margin:22px -32px 0}
+#v-home .pc{width:300px;padding:18px 20px}
+#v-home .proof{padding:48px}
+#v-home .proof .big{font-size:clamp(84px,8vw,120px)}
+#v-home .gal figure{flex-basis:calc(33.333% - 7px)}
+#v-home .follow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
+#v-home .follow h2{text-align:left;position:sticky;top:110px}
+#v-home .steps{grid-template-columns:1fr 1fr;gap:14px}
+#v-home .steps div{padding:26px;border-radius:24px;min-height:170px}
+#v-home .steps h3{font-size:21px;margin-bottom:10px}#v-home .steps p{font-size:16px}
+#v-home .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#v-home .faq h2{grid-column:1/-1;margin-bottom:22px}
+#v-home .end{padding:80px 48px;border-radius:36px;background:radial-gradient(120% 90% at 50% 0,#123a9e 0,#061a6b 45%,var(--navy) 80%);color:#fff;box-shadow:none}
+#v-home .end h2{color:#fff;font-size:clamp(44px,4.4vw,64px)}#v-home .end .lead{color:#b9cdfa;font-size:19px}
+#v-home .end .btn{width:auto;padding:0 40px;min-height:62px}
+#v-home footer{padding-bottom:20px}
+}
+@media(min-width:900px) and (prefers-reduced-motion:reduce){.chip{animation:none}}
 @media(min-width:900px){.wrap{max-width:680px}.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr 1fr}.gal figure{flex-basis:48%}}
 @media(prefers-reduced-motion:reduce){*:not(.gl-map),*:before,*:after{animation:none!important;transition:none!important}.strip{overflow-x:auto}}
 </style></head><body>
@@ -125,7 +167,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:26px 0 0}
 <p class="sub">The startup course by the founder who took his business from 800 to over 250,000 members in under two months.</p>
 <a class="btn blue" href="#courses">See the courses</a>
 <p class="rate"><b>8 sessions</b> with Lewis Dongue</p>
-<div class="campus"><img src="/dadadu/img/campus_w.webp" alt="Dadadu: a giant woven nest topped by a golden eagle" fetchpriority="high"></div></div>
+<div class="campus"><img src="/dadadu/img/campus_w.webp" alt="Dadadu: a giant woven nest topped by a golden eagle" fetchpriority="high"></div><div class="chips" aria-hidden="true"><span class="chip c1"><b>255,600</b> members on Caakus</span><span class="chip c2"><b>8 sessions</b> from idea to company</span><span class="chip c3"><b>Every week</b> live with Lewis</span></div></div>
 <div class="trust">Built by the founder of Caakus</div>
 <div class="big-card"><div class="n">255,600</div><p>Caakus users</p></div>
 <div class="big-card"><div class="n">2 months</div><p>from 800 to 250,000</p></div>
